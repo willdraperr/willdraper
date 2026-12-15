@@ -207,13 +207,8 @@
     font: inherit;
     cursor: pointer;
     z-index: 1;
-    animation: float var(--dur) ease-in-out var(--delay) infinite;
   }
-  .obj:hover, .obj:focus-visible, .obj.open { z-index: 5; animation-play-state: paused; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-14px) rotate(2deg); }
-  }
+  .obj:hover, .obj:focus-visible, .obj.open { z-index: 5; }
 
   .thing {
     position: relative;
@@ -293,9 +288,6 @@
     color: var(--tx-2);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .obj { animation: none; }
-  }
 
   /* Phones: objects in a loose two-column field, quote pinned to the bottom */
   @media (max-width: 720px) {
@@ -362,7 +354,7 @@
        assets/playground/<name>.png. Move it with --x and --y, size it with --s.
        The quote box shows on hover, keyboard focus, or tap. -->
   <div class="stage" id="stage">
-    <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41; --dur:6.5s; --delay:0s" aria-describedby="q-ball">
+    <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41" aria-describedby="q-ball">
       <span class="thing">
         <img src="assets/playground/ball.png" alt="" onerror="this.remove()">
         <span class="ph-label">[A ball from your sport]</span>
@@ -372,7 +364,7 @@
         <span class="q-by">[Sport] · [Years played]</span>
       </span>
     </button>
-    <button class="obj pennant" type="button" style="--x:44%; --y:18%; --s:170px; --c:#205ea6; --dur:7.5s; --delay:-2s" aria-describedby="q-pennant">
+    <button class="obj pennant" type="button" style="--x:44%; --y:18%; --s:170px; --c:#205ea6" aria-describedby="q-pennant">
       <span class="thing">
         <img src="assets/playground/pennant.png" alt="" onerror="this.remove()">
         <span class="ph-label">[Michigan pennant]</span>
@@ -382,7 +374,7 @@
         <span class="q-by">University of Michigan</span>
       </span>
     </button>
-    <button class="obj rounded" type="button" style="--x:74%; --y:26%; --s:130px; --c:#66800b; --dur:6s; --delay:-1s" aria-describedby="q-app">
+    <button class="obj rounded" type="button" style="--x:74%; --y:26%; --s:130px; --c:#66800b" aria-describedby="q-app">
       <span class="thing">
         <img src="assets/playground/app.png" alt="" onerror="this.remove()">
         <span class="ph-label">[NutriNav app icon]</span>
@@ -392,7 +384,7 @@
         <span class="q-by">NutriNav</span>
       </span>
     </button>
-    <button class="obj rect" type="button" style="--x:26%; --y:66%; --s:160px; --c:#ad8301; --dur:8s; --delay:-3s" aria-describedby="q-notebook">
+    <button class="obj rect" type="button" style="--x:26%; --y:66%; --s:160px; --c:#ad8301" aria-describedby="q-notebook">
       <span class="thing">
         <img src="assets/playground/notebook.png" alt="" onerror="this.remove()">
         <span class="ph-label">[Your sketchbook]</span>
@@ -402,7 +394,7 @@
         <span class="q-by">[What you keep in it]</span>
       </span>
     </button>
-    <button class="obj capsule" type="button" style="--x:56%; --y:62%; --s:170px; --c:#bc5215; --dur:7s; --delay:-4s" aria-describedby="q-shoe">
+    <button class="obj capsule" type="button" style="--x:56%; --y:62%; --s:170px; --c:#bc5215" aria-describedby="q-shoe">
       <span class="thing">
         <img src="assets/playground/shoe.png" alt="" onerror="this.remove()">
         <span class="ph-label">[Running shoe]</span>
@@ -412,7 +404,7 @@
         <span class="q-by">[Your routine]</span>
       </span>
     </button>
-    <button class="obj circle" type="button" style="--x:84%; --y:68%; --s:130px; --c:#a02f6f; --dur:6.8s; --delay:-1.5s" aria-describedby="q-headphones">
+    <button class="obj circle" type="button" style="--x:84%; --y:68%; --s:130px; --c:#a02f6f" aria-describedby="q-headphones">
       <span class="thing">
         <img src="assets/playground/headphones.png" alt="" onerror="this.remove()">
         <span class="ph-label">[Headphones]</span>
