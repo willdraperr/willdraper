@@ -13,6 +13,9 @@
     try { t = localStorage.getItem('theme'); } catch (e) {}
     if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
+    var a = null;
+    try { a = localStorage.getItem('accent'); } catch (e) {}
+    if (a && a !== 'rust') document.documentElement.setAttribute('data-accent', a);
   })();
 </script>
 
@@ -135,6 +138,77 @@
   .pill[aria-current="page"], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--ui); }
 
   /* Light / dark switch */
+  /* ---------- Accent colours (picker next to the theme switch) ---------- */
+  :root[data-accent="oxblood"] { --accent: #9b1c31; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #d0475d; }
+  :root[data-accent="forest"] { --accent: #2e6b3c; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #5ea86d; }
+  :root[data-accent="ink"] { --accent: #1d4f91; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #5a91dc; }
+  :root[data-accent="ochre"] { --accent: #b5790a; }
+  :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
+  :root[data-accent="plum"] { --accent: #76306f; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
+  .controls { position: relative; display: flex; align-items: center; gap: 12px; }
+  .accent-btn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--ui);
+    cursor: pointer;
+    transition: box-shadow .15s;
+  }
+  .accent-btn:hover, .accent-btn[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--tx-2); }
+  .swatches {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 50;
+    display: none;
+    width: 200px;
+    padding: 12px;
+    border: 1px solid var(--ui);
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow: 0 16px 36px rgba(16,15,15,.14);
+  }
+  .swatches.open { display: block; }
+  .swatches p { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--tx-2); margin: 0 0 10px; }
+  .swatch-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .swatch {
+    aspect-ratio: 1;
+    width: 100%;
+    padding: 0;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--sw);
+    box-shadow: 0 0 0 1px var(--ui);
+    cursor: pointer;
+  }
+  .swatch:hover { box-shadow: 0 0 0 2px var(--tx-2); }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tx); }
+  :root[data-theme="dark"] .swatch { background: var(--sw-d); }
+  .swatch-name { margin-top: 10px !important; margin-bottom: 0 !important; color: var(--tx) !important; }
+  .key {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid var(--ui);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--tx-2);
+  }
+  @media (hover: none) { .key { display: none; } }
+
   .mode {
     position: relative;
     width: 42px;
@@ -338,11 +412,20 @@
         <a class="pill" href="playground.html" aria-current="page">Playground</a>
         <a class="pill" href="philosophy.html">Philosophy</a>
       </nav>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-        <span class="mode-knob"></span>
-        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
-        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
-      </button>
+      <div class="controls">
+        <button class="accent-btn" id="accent-btn" type="button" aria-label="Accent colour" aria-haspopup="true" aria-expanded="false" aria-controls="swatches"></button>
+        <div class="swatches" id="swatches">
+          <p>Accent colour</p>
+          <div class="swatch-row"><button class="swatch" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button><button class="swatch" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button><button class="swatch" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button><button class="swatch" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button><button class="swatch" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button><button class="swatch" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button></div>
+          <p class="swatch-name" id="swatch-name"></p>
+        </div>
+        <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="mode-knob"></span>
+          <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+          <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+        </button>
+        <kbd class="key" title="Press M to switch light and dark">M</kbd>
+      </div>
     </div>
   </div>
 </header>
@@ -456,6 +539,54 @@
     });
     document.addEventListener('click', function () { closeAll(null); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+  })();
+</script>
+
+<script>
+  /* Accent picker and the M shortcut for light / dark */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('accent-btn');
+    var panel = document.getElementById('swatches');
+    var label = document.getElementById('swatch-name');
+    var swatches = Array.prototype.slice.call(panel.querySelectorAll('.swatch'));
+
+    function current() { return root.getAttribute('data-accent') || 'rust'; }
+    function sync() {
+      swatches.forEach(function (s) {
+        var on = s.getAttribute('data-accent') === current();
+        s.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) label.textContent = s.getAttribute('aria-label');
+      });
+    }
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    sync();
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!panel.classList.contains('open'));
+    });
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+    swatches.forEach(function (s) {
+      s.addEventListener('click', function () {
+        var a = s.getAttribute('data-accent');
+        if (a === 'rust') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
+        try { localStorage.setItem('accent', a); } catch (err) {}
+        sync();
+      });
+    });
+    document.addEventListener('click', function () { setOpen(false); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setOpen(false); return; }
+      if ((e.key !== 'm' && e.key !== 'M') || e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      document.getElementById('mode').click();
+    });
   })();
 </script>
 
