@@ -9,7 +9,7 @@
 <!--
   Case study article template.
   Copy this file to work/<project>.html. Paths assume the page lives in work/.
-  Art: assets/art/<project>-banner.jpg (16:9, about 2400x1350).
+  Art: assets/art/<project>.jpg, square (2000x2000). Same file as the homepage card.
   Each <section> needs an id and a data-title; the side index builds itself from them.
   Figures: keep the ones you need, delete the rest. Each interactive figure is self-contained.
 -->
@@ -119,16 +119,37 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .logo, .nav-links a {
+  .logo {
     font-family: var(--serif);
     font-weight: 900;
     font-size: 19px;
     line-height: 25px;
+    padding-block: 4px;
+    white-space: nowrap;
   }
-  .logo { padding-block: 4px; white-space: nowrap; }
-  .nav-right { display: flex; align-items: center; gap: 100px; }
-  .nav-links { display: flex; align-items: center; gap: 29px; }
-  .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .nav-right { display: flex; align-items: center; gap: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+
+  /* Pill buttons: nav links, filters, tags */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border: 1px solid var(--ui);
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--tx);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+  }
+  .pill:hover { background: var(--ui); }
+  .pill[aria-current="page"], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--ui); }
 
   .mode {
     position: relative;
@@ -349,7 +370,7 @@
     font-size: 12px;
     color: rgba(16,15,15,.55);
   }
-  .banner { aspect-ratio: 16 / 9; }
+  .banner { aspect-ratio: 1 / 1; }
 
   /* ---------- Figures ---------- */
   .fig { margin-top: 48px; }
@@ -630,9 +651,13 @@
     .stepper .panel .ph { display: none; }
   }
   @media (max-width: 480px) {
+    .nav { height: auto; padding-block: 20px; }
+    .nav-inner { flex-wrap: wrap; row-gap: 14px; }
+    .nav-right { width: 100%; justify-content: space-between; }
     .nav-right { gap: 14px; }
     .nav-links { gap: 14px; }
-    .logo, .nav-links a { font-size: 17px; }
+    .logo { font-size: 17px; }
+    .nav-links .pill { padding: 5px 11px; font-size: 14px; }
   }
 </style>
 </head>
@@ -644,8 +669,9 @@
     <a class="logo" href="../index.html">Will Draper</a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Main">
-        <a href="../about.html">About</a>
-        <a href="../playground.html">Playground</a>
+        <a class="pill" href="../index.html">Work</a>
+        <a class="pill" href="../playground.html">Playground</a>
+        <a class="pill" href="../philosophy.html">Philosophy</a>
       </nav>
       <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="mode-knob"></span>
@@ -685,10 +711,10 @@
 
     <article class="a-body">
 
-      <!-- Banner art. Same piece as the homepage tile, wider crop. -->
+      <!-- Banner art. Same square image as the homepage card. -->
       <figure class="art banner reveal" style="--slot:#b9c4b6">
-        <img src="../assets/art/project-banner.jpg" alt="" onerror="this.remove()">
-        <span class="slot-label">assets/art/project-banner.jpg · 16:9</span>
+        <img src="../assets/art/project.jpg" alt="" onerror="this.remove()">
+        <span class="slot-label">assets/art/project.jpg · square</span>
       </figure>
 
       <div class="prose lede" style="margin-top:56px">

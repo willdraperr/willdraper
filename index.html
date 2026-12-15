@@ -102,16 +102,37 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .logo, .nav-links a {
+  .logo {
     font-family: var(--serif);
     font-weight: 900;
     font-size: 19px;
     line-height: 25px;
+    padding-block: 4px;
+    white-space: nowrap;
   }
-  .logo { padding-block: 4px; white-space: nowrap; }
-  .nav-right { display: flex; align-items: center; gap: 100px; }
-  .nav-links { display: flex; align-items: center; gap: 29px; }
-  .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .nav-right { display: flex; align-items: center; gap: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+
+  /* Pill buttons: nav links, filters, tags */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border: 1px solid var(--ui);
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--tx);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+  }
+  .pill:hover { background: var(--ui); }
+  .pill[aria-current="page"], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--ui); }
 
   /* Light / dark switch */
   .mode {
@@ -153,7 +174,7 @@
   :root[data-theme="dark"] .mode-icon.moon { display: none; }
   :root[data-theme="dark"] .mode-icon.sun { display: block; }
 
-  /* ---------- Page frame: full width, small margins ---------- */
+  /* ---------- Page frame: full width, small side margins ---------- */
   .page {
     width: 100%;
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -162,103 +183,62 @@
     padding-bottom: 120px;
   }
 
-  /* Section bar: thin rules above and below, label left, note right */
-  .bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 18px 0;
-    border-block: 1px solid var(--ui);
-    font-size: 15px;
+  /* ---------- Intro (hero, unchanged layout) ---------- */
+  .container {
+    width: min(840px, 100%);
+    margin-inline: auto;
   }
-  .bar h2 { font-size: 15px; line-height: 22px; font-weight: 600; }
-  .bar .note { color: var(--tx-2); font-weight: 500; }
-  .bar .note a:hover { color: var(--tx); }
-
-  /* ---------- Intro ---------- */
   .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(180px, 18vw, 280px);
-    align-items: end;
-    gap: var(--gap);
-    padding: 24px 0 72px;
-  }
-  .intro-text {
-    max-width: 24ch;
-    font-size: clamp(30px, 3.6vw, 56px);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    padding-block: 40px 96px;
   }
   .headshot {
-    aspect-ratio: 4 / 5;
-    border-radius: var(--radius);
-    background: var(--ui) var(--noise);
+    flex: 0 0 454.5px;
+    height: 456px;
+    border-radius: 22px;
+    background: var(--ui);
     overflow: hidden;
   }
   .headshot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .intro-text { flex: 1 1 0; min-width: 0; font-weight: 600; }
   .c-magenta { color: var(--c-magenta); }
   .c-yellow { color: var(--c-yellow); }
   .c-green { color: var(--c-green); }
   .c-red { color: var(--c-red); }
 
-  /* ---------- Entry (tag row + title + summary) ---------- */
-  .entry { display: block; }
-  .tags {
+  /* ---------- Work bar: title left, filter pills right ---------- */
+  .bar {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px 16px;
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-    color: var(--tx-2);
+    gap: 16px 24px;
+    padding: 16px 0;
+    border-block: 1px solid var(--ui);
   }
-  .tags .kind {
-    padding: 1px 10px;
-    border-radius: 999px;
-    background: var(--ui);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--tx);
+  .bar h2 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 19px;
+    line-height: 25px;
   }
-  .entry h3 {
-    margin: 14px 0 0;
-    font-size: clamp(22px, 1.7vw, 27px);
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-  }
-  .entry p.sum {
-    margin-top: 12px;
-    font-weight: 500;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--tx-2);
-    max-width: 42ch;
-  }
-  .entry:hover h3, .entry:focus-visible h3 {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters .pill { font-size: 14px; padding: 5px 14px; }
 
-  /* ---------- Featured row: side entries | big tile | side entries ---------- */
-  .featured {
+  /* ---------- Square card grid ---------- */
+  .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    gap: var(--gap);
-    padding: 28px 0 96px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px var(--gap);
+    padding-top: 32px;
   }
-  .side { display: flex; flex-direction: column; }
-  .side .entry + .entry { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--ui); }
-  .lead .art { aspect-ratio: 16 / 9; margin-top: 20px; }
-  .lead h3 { margin-top: 28px; font-size: clamp(32px, 3vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 20ch; }
-  .lead p.sum { font-size: 19px; max-width: 52ch; }
-
-  /* ---------- Art slots: textured placeholder until the image loads ---------- */
+  .card { display: block; }
+  .card[hidden] { display: none; }
   .art {
     position: relative;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: var(--radius);
     background-color: var(--slot, #c9b98f);
@@ -292,38 +272,42 @@
     font-size: 11px;
     color: rgba(16,15,15,.5);
   }
-  .entry:hover .art img { transform: scale(1.03); }
+  .card:hover .art img { transform: scale(1.03); }
 
-  /* ---------- Tile rows ---------- */
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 56px var(--gap);
-    padding: 28px 0 96px;
+  .tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--tx-2);
   }
-  .tiles .art { aspect-ratio: 4 / 5; margin-bottom: 20px; }
-  .tiles .entry h3 { font-size: 21px; }
-  .tiles .entry p.sum { font-size: 16px; }
+  .tags .tag {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ui);
+    font-size: 13px;
+    color: var(--tx);
+  }
+  .card h3 {
+    margin: 10px 0 0;
+    font-size: 21px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
+  }
+  .card:hover h3, .card:focus-visible h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
 
-  /* Writing list: text only, thin dividers between columns */
-  .writing {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 56px calc(var(--gap) * 2);
-    padding: 28px 0 48px;
-  }
-  .writing .entry { position: relative; }
-  .writing .entry + .entry::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--gap) * -1);
-    border-left: 1px solid var(--ui);
-  }
-  .writing .art { aspect-ratio: 4 / 5; margin-bottom: 20px; }
-
-  /* Things fade up as they scroll in */
+  /* Cards fade up as they scroll in */
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -332,28 +316,29 @@
   }
 
   /* ---------- Responsive ---------- */
+  @media (min-width: 1800px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   @media (max-width: 1100px) {
-    .featured { grid-template-columns: 1fr 1fr; }
-    .lead { grid-column: 1 / -1; order: -1; }
-    .tiles, .writing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .writing .entry:nth-child(odd)::before { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .intro { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .headshot { flex: none; width: 100%; max-width: 454.5px; height: auto; aspect-ratio: 454.5 / 456; }
   }
   @media (max-width: 720px) {
     :root { --nav-margin: 20px; --nav-h: 88px; --gap: 24px; }
-    .nav-right { gap: 24px; }
-    .nav-links { gap: 20px; }
-    .intro { grid-template-columns: 1fr; padding-bottom: 48px; }
-    .headshot { width: 140px; order: -1; }
-    .featured { grid-template-columns: 1fr; padding-bottom: 64px; }
-    .side .entry:first-child { margin-top: 0; padding-top: 32px; border-top: 1px solid var(--ui); }
-    .tiles, .writing { grid-template-columns: 1fr; }
-    .tiles .art, .writing .art { aspect-ratio: 4 / 3; }
-    .writing .entry::before { display: none; }
+    .nav-right { gap: 16px; }
+    .grid { grid-template-columns: 1fr; gap: 48px; }
   }
   @media (max-width: 480px) {
-    .nav-right { gap: 14px; }
-    .nav-links { gap: 14px; }
-    .logo, .nav-links a { font-size: 17px; }
+    .nav { height: auto; padding-block: 20px; }
+    .nav-inner { flex-wrap: wrap; row-gap: 14px; }
+    .nav-right { width: 100%; justify-content: space-between; }
+    .nav-right { gap: 10px; }
+    .nav-links { gap: 4px; }
+    .logo { font-size: 17px; }
+    .nav-links .pill { padding: 5px 10px; font-size: 14px; }
   }
 </style>
 </head>
@@ -364,8 +349,9 @@
     <a class="logo" href="index.html">Will Draper</a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Main">
-        <a href="about.html">About</a>
-        <a href="playground.html">Playground</a>
+        <a class="pill" href="index.html" aria-current="page">Work</a>
+        <a class="pill" href="playground.html">Playground</a>
+        <a class="pill" href="philosophy.html">Philosophy</a>
       </nav>
       <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="mode-knob"></span>
@@ -380,145 +366,104 @@
   <h1 class="sr-only">Will Draper, product portfolio</h1>
 
   <!-- Intro -->
-  <section class="intro" aria-label="Introduction">
-    <p class="intro-text">
-      👋 I’m <span class="c-magenta">Will</span>, a <span class="c-magenta">product person</span> at <span class="c-yellow">Michigan</span> building <span class="c-green">NutriNav</span>. I’m interested in <span class="c-red">sports</span> and <span class="c-red">health technology</span>.
-    </p>
+  <section class="container intro">
     <div class="headshot">
       <img src="assets/headshot.jpg" alt="Will Draper" onerror="this.remove()">
     </div>
+    <p class="intro-text">
+      👋 I’m <span class="c-magenta">Will</span>, a <span class="c-magenta">product person</span> at <span class="c-yellow">Michigan</span> building <span class="c-green">NutriNav</span>. I’m interested in <span class="c-red">sports</span> and <span class="c-red">health technology</span>. Welcome to my portfolio!
+    </p>
   </section>
 
-  <!-- Featured work.
-       To change the featured project, swap the .lead block's link, art, tags and text.
-       Side entries are text only; move any project between here and the tile row below. -->
+  <!-- Work: one grid of square cards. data-kind matches a filter pill.
+       Card art is the same square image as the case study banner: assets/art/<project>.jpg -->
   <section aria-labelledby="work">
-    <div class="bar"><h2 id="work">Selected work</h2><span class="note">Case studies</span></div>
-    <div class="featured">
-      <div class="side">
-        <a class="entry" href="work/professional-1.html">
-          <div class="tags"><span class="kind">Professional</span><span>[Company] · [Role]</span></div>
-          <h3>[Outcome-style project title]</h3>
-          <p class="sum">[One line on what you did and why it mattered.]</p>
-        </a>
-        <a class="entry" href="work/professional-2.html">
-          <div class="tags"><span class="kind">Professional</span><span>[Company] · [Role]</span></div>
-          <h3>[Outcome-style project title]</h3>
-          <p class="sum">[One line on what you did and why it mattered.]</p>
-        </a>
+    <div class="bar">
+      <h2 id="work">Work</h2>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-filter="professional" aria-pressed="false">Professional</button>
+        <button class="pill" type="button" data-filter="university" aria-pressed="false">University</button>
+        <button class="pill" type="button" data-filter="design" aria-pressed="false">Design</button>
       </div>
-
-      <a class="entry lead" href="work/nutrinav.html">
-        <div class="tags"><span class="kind">Founder</span><span>NutriNav · [Role]</span><span>[2026]</span></div>
+    </div>
+    <div class="grid">
+      <a class="card reveal" href="work/nutrinav.html" data-kind="professional">
         <div class="art" style="--slot:#b9c4b6; --split:58%">
-          <img src="assets/art/nutrinav-banner.jpg" alt="" onerror="this.remove()">
-          <span class="slot-label">assets/art/nutrinav-banner.jpg · 16:9</span>
+          <img src="assets/art/nutrinav.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/nutrinav.jpg · square</span>
         </div>
+        <div class="tags"><span class="tag">NutriNav</span><span>[Founder] · [2026]</span></div>
         <h3>[NutriNav headline, said as an outcome]</h3>
-        <p class="sum">[Two lines on what NutriNav is, who it’s for, and the part you own.]</p>
       </a>
-
-      <div class="side">
-        <a class="entry" href="work/university-1.html">
-          <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
-          <h3>[Outcome-style project title]</h3>
-          <p class="sum">[One line on what you did and why it mattered.]</p>
-        </a>
-        <a class="entry" href="work/university-2.html">
-          <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
-          <h3>[Outcome-style project title]</h3>
-          <p class="sum">[One line on what you did and why it mattered.]</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- More work: tall art tiles -->
-  <section aria-labelledby="more">
-    <div class="bar"><h2 id="more">More work</h2><span class="note">University and design</span></div>
-    <div class="tiles">
-      <a class="entry reveal" href="work/university-3.html">
+      <a class="card reveal" href="work/professional-1.html" data-kind="professional">
         <div class="art" style="--slot:#d9c9a3; --split:64%">
-          <img src="assets/art/university-3-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-3-tile.jpg</span>
+          <img src="assets/art/professional-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/professional-1.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Project title]</h3>
-        <p class="sum">[One-liner]</p>
+        <div class="tags"><span class="tag">Professional</span><span>[Company] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="work/university-4.html">
+      <a class="card reveal" href="work/professional-2.html" data-kind="professional">
         <div class="art" style="--slot:#c6d3d6; --split:30%">
-          <img src="assets/art/university-4-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-4-tile.jpg</span>
+          <img src="assets/art/professional-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/professional-2.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Project title]</h3>
-        <p class="sum">[One-liner]</p>
+        <div class="tags"><span class="tag">Professional</span><span>[Company] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="work/design-1.html">
+      <a class="card reveal" href="work/university-1.html" data-kind="university">
         <div class="art" style="--slot:#d8b8a4; --split:72%">
-          <img src="assets/art/design-1-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/design-1-tile.jpg</span>
+          <img src="assets/art/university-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-1.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Design</span><span>[Project] · [Role]</span></div>
-        <h3>[Project title]</h3>
-        <p class="sum">[One-liner]</p>
+        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="work/design-2.html">
+      <a class="card reveal" href="work/university-2.html" data-kind="university">
         <div class="art" style="--slot:#c3c7a6; --split:45%">
-          <img src="assets/art/design-2-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/design-2-tile.jpg</span>
+          <img src="assets/art/university-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-2.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Design</span><span>[Project] · [Role]</span></div>
-        <h3>[Project title]</h3>
-        <p class="sum">[One-liner]</p>
+        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-    </div>
-  </section>
-
-  <!-- Product philosophy: abstract art, links to articles -->
-  <section aria-labelledby="philosophy">
-    <div class="bar"><h2 id="philosophy">Product philosophy</h2><span class="note">How I think about products</span></div>
-    <div class="writing">
-      <a class="entry reveal" href="philosophy/essay-1.html">
+      <a class="card reveal" href="work/university-3.html" data-kind="university">
         <div class="art" style="--slot:#cfc6b4; --split:60%">
-          <img src="assets/art/philosophy-1-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/philosophy-1-tile.jpg</span>
+          <img src="assets/art/university-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-3.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
-        <h3>[Essay title]</h3>
-        <p class="sum">[One line on the idea.]</p>
+        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="philosophy/essay-2.html">
+      <a class="card reveal" href="work/university-4.html" data-kind="university">
         <div class="art" style="--slot:#a9b8c9; --split:35%">
-          <img src="assets/art/philosophy-2-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/philosophy-2-tile.jpg</span>
+          <img src="assets/art/university-4.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-4.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
-        <h3>[Essay title]</h3>
-        <p class="sum">[One line on the idea.]</p>
+        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="philosophy/essay-3.html">
+      <a class="card reveal" href="work/design-1.html" data-kind="design">
         <div class="art" style="--slot:#e0cf9a; --split:70%">
-          <img src="assets/art/philosophy-3-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/philosophy-3-tile.jpg</span>
+          <img src="assets/art/design-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/design-1.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
-        <h3>[Essay title]</h3>
-        <p class="sum">[One line on the idea.]</p>
+        <div class="tags"><span class="tag">Design</span><span>[Project] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
-      <a class="entry reveal" href="philosophy/essay-4.html">
+      <a class="card reveal" href="work/design-2.html" data-kind="design">
         <div class="art" style="--slot:#b7c2a8; --split:50%">
-          <img src="assets/art/philosophy-4-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/philosophy-4-tile.jpg</span>
+          <img src="assets/art/design-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/design-2.jpg · square</span>
         </div>
-        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
-        <h3>[Essay title]</h3>
-        <p class="sum">[One line on the idea.]</p>
+        <div class="tags"><span class="tag">Design</span><span>[Project] · [Role]</span></div>
+        <h3>[Outcome-style project title]</h3>
       </a>
     </div>
   </section>
 </main>
+
 
 
 <script>
@@ -541,14 +486,30 @@
 </script>
 
 <script>
-  /* Fade tiles up as they scroll in */
+  /* Filter pills */
+  (function () {
+    var pills = document.querySelectorAll('[data-filter]');
+    var cards = document.querySelectorAll('.card[data-kind]');
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () {
+        var f = p.getAttribute('data-filter');
+        pills.forEach(function (o) { o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          c.hidden = !(f === 'all' || c.getAttribute('data-kind') === f);
+          c.classList.add('in');
+        });
+      });
+    });
+  })();
+
+  /* Fade cards up as they scroll in */
   (function () {
     var els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+    els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(e); });
   })();
 </script>
 
