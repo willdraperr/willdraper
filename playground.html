@@ -43,6 +43,7 @@
 
     --nav-margin: 64px;
     --nav-h: 120px;
+    --foot-h: 72px;
     --page: 1680px;
     --gap: 40px;
     --radius: 8px;
@@ -150,16 +151,28 @@
   :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
   :root[data-accent="plum"] { --accent: #76306f; }
   :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
-  /* Accent dots (playground only) */
-  .accents {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 6;
-    display: flex;
-    gap: 12px;
+  /* ---------- Footer: email + accent dots ---------- */
+  .foot {
+    max-width: calc(var(--page) + var(--nav-margin) * 2);
+    margin-inline: auto;
+    padding: 0 var(--nav-margin);
   }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+    min-height: var(--foot-h);
+    padding-block: 20px;
+    border-top: 1px solid var(--ui);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--tx-2);
+  }
+  .foot a:hover { color: var(--tx); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .accents { display: flex; gap: 12px; align-items: center; }
   .dot {
     position: relative;
     width: 10px;
@@ -219,8 +232,8 @@
   /* ---------- Playground ---------- */
   .stage {
     position: relative;
-    height: calc(100vh - var(--nav-h));
-    min-height: 640px;
+    height: calc(100vh - var(--nav-h) - var(--foot-h));
+    min-height: 600px;
     max-width: calc(var(--page) + var(--nav-margin) * 2);
     margin-inline: auto;
     overflow: hidden;
@@ -397,14 +410,6 @@
        assets/playground/<name>.png. Move it with --x and --y, size it with --s.
        The quote box shows on hover, keyboard focus, or tap. -->
   <div class="stage" id="stage">
-    <div class="accents" role="group" aria-label="Accent colour">
-      <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-      <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-      <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-      <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-      <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-      <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
-    </div>
     <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41" aria-describedby="q-ball">
       <span class="thing">
         <img src="assets/playground/ball.png" alt="" onerror="this.remove()">
@@ -468,6 +473,22 @@
     <p class="hint">Hover over anything.</p>
   </div>
 </main>
+
+<!-- Footer. Replace the email below with your address. -->
+<footer class="foot">
+  <div class="foot-inner">
+    <a href="mailto:you@example.com">you@example.com</a>
+    <div class="accents" role="group" aria-label="Accent colour">
+        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+    </div>
+  </div>
+</footer>
+
 
 <script>
   (function () {

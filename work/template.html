@@ -56,6 +56,7 @@
 
     --nav-margin: 64px;
     --nav-h: 120px;
+    --foot-h: 72px;
     --read: 42rem;       /* reading column */
     --rail: 15rem;       /* index and metadata columns */
     --radius: 8px;
@@ -166,6 +167,45 @@
   :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
   :root[data-accent="plum"] { --accent: #76306f; }
   :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
+  /* ---------- Footer: email + accent dots ---------- */
+  .foot {
+    max-width: calc(var(--page) + var(--nav-margin) * 2);
+    margin-inline: auto;
+    padding: 0 var(--nav-margin);
+  }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+    min-height: var(--foot-h);
+    padding-block: 20px;
+    border-top: 1px solid var(--ui);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--tx-2);
+  }
+  .foot a:hover { color: var(--tx); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .accents { display: flex; gap: 12px; align-items: center; }
+  .dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sw);
+    opacity: .7;
+    cursor: pointer;
+    transition: opacity .15s, transform .15s, box-shadow .15s;
+  }
+  :root[data-theme="dark"] .dot { background: var(--sw-d); }
+  .dot::after { content: ""; position: absolute; inset: -9px; }
+  .dot:hover { opacity: 1; transform: scale(1.25); }
+  .dot[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--tx-2); }
+
   .mode {
     position: relative;
     width: 42px;
@@ -860,6 +900,22 @@
   </div>
 </main>
 
+<!-- Footer. Replace the email below with your address. -->
+<footer class="foot">
+  <div class="foot-inner">
+    <a href="mailto:you@example.com">you@example.com</a>
+    <div class="accents" role="group" aria-label="Accent colour">
+        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+    </div>
+  </div>
+</footer>
+
+
 <script>
   /* Light / dark switch */
   (function () {
@@ -989,8 +1045,24 @@
 </script>
 
 <script>
-  /* Press M to switch light / dark */
+  /* Accent dots, and the M key switches light / dark */
   (function () {
+    var root = document.documentElement;
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+    function current() { return root.getAttribute('data-accent') || 'rust'; }
+    function sync() {
+      dots.forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-accent') === current() ? 'true' : 'false'); });
+    }
+    sync();
+    dots.forEach(function (d) {
+      d.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var a = d.getAttribute('data-accent');
+        if (a === 'rust') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
+        try { localStorage.setItem('accent', a); } catch (err) {}
+        sync();
+      });
+    });
     document.addEventListener('keydown', function (e) {
       if ((e.key !== 'm' && e.key !== 'M') || e.metaKey || e.ctrlKey || e.altKey) return;
       var t = e.target;
