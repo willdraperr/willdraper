@@ -18,8 +18,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@900&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 
 <style>
   /* Tokens from Figma. Light values are the file's; dark values are Flexoki dark. */
@@ -40,7 +40,11 @@
 
     --nav-margin: 64px;
     --nav-h: 120px;
-    --content: 840px;
+    --page: 1680px;
+    --gap: 40px;
+    --radius: 8px;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color-scheme: light;
   }
   :root[data-theme="dark"] {
@@ -92,10 +96,11 @@
   }
   .nav-inner {
     width: 100%;
-    max-width: 1280px;
+    max-width: var(--page);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
   .logo, .nav-links a {
     font-family: var(--serif);
@@ -103,7 +108,7 @@
     font-size: 19px;
     line-height: 25px;
   }
-  .logo { padding-block: 4px; }
+  .logo { padding-block: 4px; white-space: nowrap; }
   .nav-right { display: flex; align-items: center; gap: 100px; }
   .nav-links { display: flex; align-items: center; gap: 29px; }
   .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -148,83 +153,212 @@
   :root[data-theme="dark"] .mode-icon.moon { display: none; }
   :root[data-theme="dark"] .mode-icon.sun { display: block; }
 
-  /* ---------- Layout ---------- */
-  .container {
-    width: min(var(--content), 100% - 48px);
+  /* ---------- Page frame: full width, small margins ---------- */
+  .page {
+    width: 100%;
+    max-width: calc(var(--page) + var(--nav-margin) * 2);
     margin-inline: auto;
+    padding-inline: var(--nav-margin);
+    padding-bottom: 120px;
   }
+
+  /* Section bar: thin rules above and below, label left, note right */
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 18px 0;
+    border-block: 1px solid var(--ui);
+    font-size: 15px;
+  }
+  .bar h2 { font-size: 15px; line-height: 22px; font-weight: 600; }
+  .bar .note { color: var(--tx-2); font-weight: 500; }
+  .bar .note a:hover { color: var(--tx); }
 
   /* ---------- Intro ---------- */
   .intro {
-    display: flex;
-    align-items: center;
-    gap: 70px;
-    padding-block: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 18vw, 280px);
+    align-items: end;
+    gap: var(--gap);
+    padding: 24px 0 72px;
+  }
+  .intro-text {
+    max-width: 24ch;
+    font-size: clamp(30px, 3.6vw, 56px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
   .headshot {
-    flex: 0 0 454.5px;
-    height: 456px;
-    border-radius: 22px;
-    background: var(--ui);
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    background: var(--ui) var(--noise);
     overflow: hidden;
   }
   .headshot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .intro-text { flex: 1 1 0; min-width: 0; }
   .c-magenta { color: var(--c-magenta); }
   .c-yellow { color: var(--c-yellow); }
   .c-green { color: var(--c-green); }
   .c-red { color: var(--c-red); }
 
-  /* ---------- Work ---------- */
-  .group-title {
-    font-family: var(--serif);
-    font-weight: 900;
-    font-size: 19px;
-    line-height: 25px;
-    padding-block: 12px;
+  /* ---------- Entry (tag row + title + summary) ---------- */
+  .entry { display: block; }
+  .tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--tx-2);
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 80px 60px;
-    padding-block: 40px;
-  }
-  .card { display: flex; flex-direction: column; gap: 20px; }
-  .card-img {
-    aspect-ratio: 387.5 / 250.458;
-    border-radius: 9.242px;
+  .tags .kind {
+    padding: 1px 10px;
+    border-radius: 999px;
     background: var(--ui);
-    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--tx);
   }
-  .card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .card-meta { font-size: 13px; line-height: 20px; color: var(--tx-2); }
-  .card-line { max-width: 308px; }
-  .card:hover .card-line {
+  .entry h3 {
+    margin: 14px 0 0;
+    font-size: clamp(22px, 1.7vw, 27px);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+  .entry p.sum {
+    margin-top: 12px;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--tx-2);
+    max-width: 42ch;
+  }
+  .entry:hover h3, .entry:focus-visible h3 {
     text-decoration: underline;
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    text-underline-offset: 5px;
   }
 
-  main { padding-bottom: 124px; }
+  /* ---------- Featured row: side entries | big tile | side entries ---------- */
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 28px 0 96px;
+  }
+  .side { display: flex; flex-direction: column; }
+  .side .entry + .entry { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--ui); }
+  .lead .art { aspect-ratio: 16 / 9; margin-top: 20px; }
+  .lead h3 { margin-top: 28px; font-size: clamp(32px, 3vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 20ch; }
+  .lead p.sum { font-size: 19px; max-width: 52ch; }
+
+  /* ---------- Art slots: textured placeholder until the image loads ---------- */
+  .art {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--slot, #c9b98f);
+    isolation: isolate;
+  }
+  .art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      var(--noise),
+      linear-gradient(90deg, transparent 0 var(--split, 70%), rgba(0,0,0,.07) var(--split, 70%) calc(var(--split, 70%) + 1px), transparent 0),
+      repeating-linear-gradient(0deg, transparent 0 23px, rgba(0,0,0,.06) 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, rgba(0,0,0,.06) 23px 24px);
+  }
+  .art img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .art .slot-label {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: -1;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(16,15,15,.5);
+  }
+  .entry:hover .art img { transform: scale(1.03); }
+
+  /* ---------- Tile rows ---------- */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 56px var(--gap);
+    padding: 28px 0 96px;
+  }
+  .tiles .art { aspect-ratio: 4 / 5; margin-bottom: 20px; }
+  .tiles .entry h3 { font-size: 21px; }
+  .tiles .entry p.sum { font-size: 16px; }
+
+  /* Writing list: text only, thin dividers between columns */
+  .writing {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 56px calc(var(--gap) * 2);
+    padding: 28px 0 48px;
+  }
+  .writing .entry { position: relative; }
+  .writing .entry + .entry::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gap) * -1);
+    border-left: 1px solid var(--ui);
+  }
+  .writing .art { aspect-ratio: 4 / 5; margin-bottom: 20px; }
+
+  /* Things fade up as they scroll in */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .art img { transition: none; }
+  }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .intro { flex-direction: column; align-items: flex-start; gap: 32px; }
-    .headshot { flex: none; width: 100%; max-width: 454.5px; height: auto; aspect-ratio: 454.5 / 456; }
+  @media (max-width: 1100px) {
+    .featured { grid-template-columns: 1fr 1fr; }
+    .lead { grid-column: 1 / -1; order: -1; }
+    .tiles, .writing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .writing .entry:nth-child(odd)::before { display: none; }
   }
   @media (max-width: 720px) {
-    :root { --nav-margin: 24px; }
-    :root { --nav-h: 88px; }
+    :root { --nav-margin: 20px; --nav-h: 88px; --gap: 24px; }
     .nav-right { gap: 24px; }
     .nav-links { gap: 20px; }
-    .grid { grid-template-columns: 1fr; gap: 48px; padding-block: 24px; }
+    .intro { grid-template-columns: 1fr; padding-bottom: 48px; }
+    .headshot { width: 140px; order: -1; }
+    .featured { grid-template-columns: 1fr; padding-bottom: 64px; }
+    .side .entry:first-child { margin-top: 0; padding-top: 32px; border-top: 1px solid var(--ui); }
+    .tiles, .writing { grid-template-columns: 1fr; }
+    .tiles .art, .writing .art { aspect-ratio: 4 / 3; }
+    .writing .entry::before { display: none; }
+  }
+  @media (max-width: 480px) {
+    .nav-right { gap: 14px; }
+    .nav-links { gap: 14px; }
+    .logo, .nav-links a { font-size: 17px; }
   }
 </style>
 </head>
 
 <body>
-
 <header class="nav">
   <div class="nav-inner">
     <a class="logo" href="index.html">Will Draper</a>
@@ -242,96 +376,150 @@
   </div>
 </header>
 
-<main>
+<main class="page">
   <h1 class="sr-only">Will Draper, product portfolio</h1>
 
   <!-- Intro -->
-  <section class="container intro">
+  <section class="intro" aria-label="Introduction">
+    <p class="intro-text">
+      👋 I’m <span class="c-magenta">Will</span>, a <span class="c-magenta">product person</span> at <span class="c-yellow">Michigan</span> building <span class="c-green">NutriNav</span>. I’m interested in <span class="c-red">sports</span> and <span class="c-red">health technology</span>.
+    </p>
     <div class="headshot">
       <img src="assets/headshot.jpg" alt="Will Draper" onerror="this.remove()">
     </div>
-    <p class="intro-text">
-      👋 I’m <span class="c-magenta">Will</span>, a <span class="c-magenta">product person</span> at <span class="c-yellow">Michigan</span> building <span class="c-green">NutriNav</span>. I’m interested in <span class="c-red">sports</span> and <span class="c-red">health technology</span>. Welcome to my portfolio!
-    </p>
   </section>
 
-  <!-- Professional work -->
-  <section class="container" aria-labelledby="professional">
-    <h2 class="group-title" id="professional">Professional Work</h2>
-    <div class="grid">
-      <a class="card" href="work/professional-1.html">
-        <div class="card-img"><img src="assets/work/professional-1.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Company] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+  <!-- Featured work.
+       To change the featured project, swap the .lead block's link, art, tags and text.
+       Side entries are text only; move any project between here and the tile row below. -->
+  <section aria-labelledby="work">
+    <div class="bar"><h2 id="work">Selected work</h2><span class="note">Case studies</span></div>
+    <div class="featured">
+      <div class="side">
+        <a class="entry" href="work/professional-1.html">
+          <div class="tags"><span class="kind">Professional</span><span>[Company] · [Role]</span></div>
+          <h3>[Outcome-style project title]</h3>
+          <p class="sum">[One line on what you did and why it mattered.]</p>
+        </a>
+        <a class="entry" href="work/professional-2.html">
+          <div class="tags"><span class="kind">Professional</span><span>[Company] · [Role]</span></div>
+          <h3>[Outcome-style project title]</h3>
+          <p class="sum">[One line on what you did and why it mattered.]</p>
+        </a>
+      </div>
+
+      <a class="entry lead" href="work/nutrinav.html">
+        <div class="tags"><span class="kind">Founder</span><span>NutriNav · [Role]</span><span>[2026]</span></div>
+        <div class="art" style="--slot:#b9c4b6; --split:58%">
+          <img src="assets/art/nutrinav-banner.jpg" alt="" onerror="this.remove()">
+          <span class="slot-label">assets/art/nutrinav-banner.jpg · 16:9</span>
         </div>
+        <h3>[NutriNav headline, said as an outcome]</h3>
+        <p class="sum">[Two lines on what NutriNav is, who it’s for, and the part you own.]</p>
       </a>
-      <a class="card" href="work/professional-2.html">
-        <div class="card-img"><img src="assets/work/professional-2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Company] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+
+      <div class="side">
+        <a class="entry" href="work/university-1.html">
+          <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
+          <h3>[Outcome-style project title]</h3>
+          <p class="sum">[One line on what you did and why it mattered.]</p>
+        </a>
+        <a class="entry" href="work/university-2.html">
+          <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
+          <h3>[Outcome-style project title]</h3>
+          <p class="sum">[One line on what you did and why it mattered.]</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- More work: tall art tiles -->
+  <section aria-labelledby="more">
+    <div class="bar"><h2 id="more">More work</h2><span class="note">University and design</span></div>
+    <div class="tiles">
+      <a class="entry reveal" href="work/university-3.html">
+        <div class="art" style="--slot:#d9c9a3; --split:64%">
+          <img src="assets/art/university-3-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-3-tile.jpg</span>
         </div>
+        <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Project title]</h3>
+        <p class="sum">[One-liner]</p>
+      </a>
+      <a class="entry reveal" href="work/university-4.html">
+        <div class="art" style="--slot:#c6d3d6; --split:30%">
+          <img src="assets/art/university-4-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/university-4-tile.jpg</span>
+        </div>
+        <div class="tags"><span class="kind">University</span><span>[Course or club] · [Role]</span></div>
+        <h3>[Project title]</h3>
+        <p class="sum">[One-liner]</p>
+      </a>
+      <a class="entry reveal" href="work/design-1.html">
+        <div class="art" style="--slot:#d8b8a4; --split:72%">
+          <img src="assets/art/design-1-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/design-1-tile.jpg</span>
+        </div>
+        <div class="tags"><span class="kind">Design</span><span>[Project] · [Role]</span></div>
+        <h3>[Project title]</h3>
+        <p class="sum">[One-liner]</p>
+      </a>
+      <a class="entry reveal" href="work/design-2.html">
+        <div class="art" style="--slot:#c3c7a6; --split:45%">
+          <img src="assets/art/design-2-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/design-2-tile.jpg</span>
+        </div>
+        <div class="tags"><span class="kind">Design</span><span>[Project] · [Role]</span></div>
+        <h3>[Project title]</h3>
+        <p class="sum">[One-liner]</p>
       </a>
     </div>
   </section>
 
-  <!-- University work -->
-  <section class="container" aria-labelledby="university">
-    <h2 class="group-title" id="university">University Work</h2>
-    <div class="grid">
-      <a class="card" href="work/university-1.html">
-        <div class="card-img"><img src="assets/work/university-1.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Course or club] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+  <!-- Product philosophy: abstract art, links to articles -->
+  <section aria-labelledby="philosophy">
+    <div class="bar"><h2 id="philosophy">Product philosophy</h2><span class="note">How I think about products</span></div>
+    <div class="writing">
+      <a class="entry reveal" href="philosophy/essay-1.html">
+        <div class="art" style="--slot:#cfc6b4; --split:60%">
+          <img src="assets/art/philosophy-1-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/philosophy-1-tile.jpg</span>
         </div>
+        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
+        <h3>[Essay title]</h3>
+        <p class="sum">[One line on the idea.]</p>
       </a>
-      <a class="card" href="work/university-2.html">
-        <div class="card-img"><img src="assets/work/university-2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Course or club] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+      <a class="entry reveal" href="philosophy/essay-2.html">
+        <div class="art" style="--slot:#a9b8c9; --split:35%">
+          <img src="assets/art/philosophy-2-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/philosophy-2-tile.jpg</span>
         </div>
+        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
+        <h3>[Essay title]</h3>
+        <p class="sum">[One line on the idea.]</p>
       </a>
-      <a class="card" href="work/university-3.html">
-        <div class="card-img"><img src="assets/work/university-3.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Course or club] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+      <a class="entry reveal" href="philosophy/essay-3.html">
+        <div class="art" style="--slot:#e0cf9a; --split:70%">
+          <img src="assets/art/philosophy-3-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/philosophy-3-tile.jpg</span>
         </div>
+        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
+        <h3>[Essay title]</h3>
+        <p class="sum">[One line on the idea.]</p>
       </a>
-      <a class="card" href="work/university-4.html">
-        <div class="card-img"><img src="assets/work/university-4.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Course or club] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
+      <a class="entry reveal" href="philosophy/essay-4.html">
+        <div class="art" style="--slot:#b7c2a8; --split:50%">
+          <img src="assets/art/philosophy-4-tile.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="slot-label">assets/art/philosophy-4-tile.jpg</span>
         </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Design work -->
-  <section class="container" aria-labelledby="design">
-    <h2 class="group-title" id="design">Design Work</h2>
-    <div class="grid">
-      <a class="card" href="work/design-1.html">
-        <div class="card-img"><img src="assets/work/design-1.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Project] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
-        </div>
-      </a>
-      <a class="card" href="work/design-2.html">
-        <div class="card-img"><img src="assets/work/design-2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div>
-          <p class="card-meta">[Project] · [Role]</p>
-          <p class="card-line">[One-liner]</p>
-        </div>
+        <div class="tags"><span class="kind">Essay</span><span>[Month Year]</span></div>
+        <h3>[Essay title]</h3>
+        <p class="sum">[One line on the idea.]</p>
       </a>
     </div>
   </section>
 </main>
+
 
 <script>
   (function () {
@@ -349,6 +537,18 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
       sync();
     });
+  })();
+</script>
+
+<script>
+  /* Fade tiles up as they scroll in */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
   })();
 </script>
 
