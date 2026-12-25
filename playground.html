@@ -317,13 +317,6 @@
     font-size: 19px;
     line-height: 1.45;
   }
-  .q-by {
-    display: block;
-    margin-top: 12px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--tx-2);
-  }
 
 
   /* Phones: objects in a loose two-column field, quote pinned to the bottom */
@@ -341,7 +334,7 @@
       padding: 32px var(--nav-margin) 160px;
       overflow: visible;
     }
-    .obj { position: relative; left: auto; top: auto; width: 100%; max-width: 160px; margin: 0 auto; }
+    .obj { position: relative; left: auto; top: auto; width: 100%; max-width: 135px; margin: 0 auto; }
     .obj:nth-child(even) { margin-top: 40px; }
     .quote, .obj.below .quote {
       position: fixed;
@@ -403,64 +396,58 @@
        Move it with --x and --y, size it with --s. The sr-only span is the name screen
        readers use, so the image keeps alt="". -->
   <div class="stage" id="stage">
-    <button class="obj" type="button" style="--x:18%; --y:15%; --s:170px" aria-labelledby="n-journal" aria-describedby="q-journal">
+    <button class="obj" type="button" style="--x:18%; --y:15%; --s:140px" aria-labelledby="n-journal" aria-describedby="q-journal">
       <span class="thing">
         <img src="assets/playground/journal.webp" alt="">
         <span class="sr-only" id="n-journal">Red journal</span>
       </span>
       <span class="quote" id="q-journal" role="tooltip">
-        <span class="q-text">“I’ve been journaling since 7th grade.”</span>
-        <span class="q-by">Leuchtturm journal</span>
+        <span class="q-text">I’ve been journaling since 7th grade.</span>
       </span>
     </button>
-    <button class="obj" type="button" style="--x:47%; --y:13%; --s:165px" aria-labelledby="n-backpack" aria-describedby="q-backpack">
+    <button class="obj" type="button" style="--x:47%; --y:13%; --s:135px" aria-labelledby="n-backpack" aria-describedby="q-backpack">
       <span class="thing">
         <img src="assets/playground/backpack.webp" alt="">
         <span class="sr-only" id="n-backpack">Backpack</span>
       </span>
       <span class="quote" id="q-backpack" role="tooltip">
-        <span class="q-text">“I’ve had this backpack since sophomore year of high school, and admire well-made products.”</span>
-        <span class="q-by">Product design</span>
+        <span class="q-text">I’ve had this backpack since sophomore year of high school, and admire well-made products.</span>
       </span>
     </button>
-    <button class="obj" type="button" style="--x:77%; --y:16%; --s:200px" aria-labelledby="n-typewriter" aria-describedby="q-typewriter">
+    <button class="obj" type="button" style="--x:77%; --y:16%; --s:165px" aria-labelledby="n-typewriter" aria-describedby="q-typewriter">
       <span class="thing">
         <img src="assets/playground/typewriter.webp" alt="">
         <span class="sr-only" id="n-typewriter">Typewriter</span>
       </span>
       <span class="quote" id="q-typewriter" role="tooltip">
-        <span class="q-text">“I love how analog things feel. The best apps even have a satisfying tactility.”</span>
-        <span class="q-by">Analog</span>
+        <span class="q-text">I love how analog things feel. The best apps even have a satisfying tactility.</span>
       </span>
     </button>
-    <button class="obj" type="button" style="--x:25%; --y:57%; --s:210px" aria-labelledby="n-ticket" aria-describedby="q-ticket">
+    <button class="obj" type="button" style="--x:25%; --y:57%; --s:170px" aria-labelledby="n-ticket" aria-describedby="q-ticket">
       <span class="thing">
         <img src="assets/playground/ticket.webp" alt="">
         <span class="sr-only" id="n-ticket">1969 Michigan vs. Ohio State ticket stub</span>
       </span>
       <span class="quote" id="q-ticket" role="tooltip">
-        <span class="q-text">“I grew up watching college football, and I’ve never stopped.”</span>
-        <span class="q-by">Michigan football</span>
+        <span class="q-text">I grew up watching college football, and I’ve never stopped.</span>
       </span>
     </button>
-    <button class="obj" type="button" style="--x:54%; --y:59%; --s:185px" aria-labelledby="n-camera" aria-describedby="q-camera">
+    <button class="obj" type="button" style="--x:54%; --y:59%; --s:150px" aria-labelledby="n-camera" aria-describedby="q-camera">
       <span class="thing">
         <img src="assets/playground/camera.webp" alt="">
         <span class="sr-only" id="n-camera">Camera</span>
       </span>
       <span class="quote" id="q-camera" role="tooltip">
-        <span class="q-text">“I like saving moments so I can go back to them.”</span>
-        <span class="q-by">Photo and video</span>
+        <span class="q-text">I like saving moments so I can go back to them.</span>
       </span>
     </button>
-    <button class="obj" type="button" style="--x:82%; --y:56%; --s:190px" aria-labelledby="n-knife" aria-describedby="q-knife">
+    <button class="obj" type="button" style="--x:82%; --y:56%; --s:155px" aria-labelledby="n-knife" aria-describedby="q-knife">
       <span class="thing">
         <img src="assets/playground/knife.webp" alt="">
         <span class="sr-only" id="n-knife">Chef’s knife</span>
       </span>
       <span class="quote" id="q-knife" role="tooltip">
-        <span class="q-text">“My dad taught me to cook, and I’ve enjoyed it ever since.”</span>
-        <span class="q-by">Cooking</span>
+        <span class="q-text">My dad taught me to cook, and I’ve enjoyed it ever since.</span>
       </span>
     </button>
     <p class="hint">Hover over anything.</p>
