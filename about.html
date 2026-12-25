@@ -30,14 +30,14 @@
   :root {
     --bg: #fffcf0;
     --tx: #100f0f;
-    --tx-2: #575653;
+    --tx-2: #6f6e69;
     --ui: #e6e4d9;
     --accent: #942822;
 
-    --c-magenta: #87285e;
-    --c-yellow: #664d01;
-    --c-green: #3d4c07;
-    --c-red: #942822;
+    --c-magenta: #a02f6f;
+    --c-yellow: #8e6b01;
+    --c-green: #536907;
+    --c-red: #af3029;
 
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --sans: "General Sans", "General Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -51,14 +51,14 @@
   :root[data-theme="dark"] {
     --bg: #100f0f;
     --tx: #cecdc3;
-    --tx-2: #9f9d96;
+    --tx-2: #878580;
     --ui: #282726;
-    --accent: #f89a8a;
+    --accent: #e8705f;
 
-    --c-magenta: #e47da8;
+    --c-magenta: #ce5d97;
     --c-yellow: #d0a215;
-    --c-green: #a0af54;
-    --c-red: #f89a8a;
+    --c-green: #879a39;
+    --c-red: #e8705f;
     --on-accent: #100f0f;
     color-scheme: dark;
   }
@@ -216,14 +216,19 @@
         <a href="about.html" aria-current="page">About</a>
         <a href="playground.html">Playground</a>
       </nav>
-      <button class="switch" id="motion" type="button" role="switch" aria-checked="false" aria-keyshortcuts="R">
-        <span>Reduce motion</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
-      </button>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode">
-        <span class="mode-knob"></span>
-        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
-        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
-      </button>
+      <div class="toggles">
+        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Reduce motion (R)" aria-keyshortcuts="R">
+          <span class="motion-knob" aria-hidden="true">R</span>
+          <svg class="motion-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11" cy="8" r="3.4"/><path class="waves" d="M1.2 5q1.2-1 2.4 0t2.4 0M.6 8q1.2-1 2.4 0t2.4 0M1.2 11q1.2-1 2.4 0t2.4 0"/></svg>
+          <span class="toggle-label" aria-hidden="true">Reduce motion</span>
+        </button>
+        <button class="mode toggle" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode (M)">
+          <span class="mode-knob" aria-hidden="true">M</span>
+          <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+          <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span class="toggle-label" aria-hidden="true">Dark mode</span>
+        </button>
+      </div>
     </div>
   </div>
 </header>

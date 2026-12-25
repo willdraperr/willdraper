@@ -35,17 +35,17 @@
     --bg: #fffcf0;
     --bg-2: #f2f0e5;
     --tx: #100f0f;
-    --tx-2: #575653;
-    --tx-3: #575653;
+    --tx-2: #6f6e69;
+    --tx-3: #6f6e69;
     --ui: #e6e4d9;
     --ui-2: #dad8ce;
-    --accent: #71320d;
+    --accent: #bc5215;
 
-    --c-magenta: #87285e;
-    --c-yellow: #664d01;
-    --c-green: #3d4c07;
-    --c-red: #942822;
-    --c-blue: #1a4f8c;
+    --c-magenta: #a02f6f;
+    --c-yellow: #8e6b01;
+    --c-green: #536907;
+    --c-red: #af3029;
+    --c-blue: #205ea6;
 
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --sans: "General Sans", "General Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -65,17 +65,17 @@
     --bg: #100f0f;
     --bg-2: #1c1b1a;
     --tx: #cecdc3;
-    --tx-2: #9f9d96;
-    --tx-3: #9f9d96;
+    --tx-2: #878580;
+    --tx-3: #878580;
     --ui: #282726;
     --ui-2: #343331;
-    --accent: #ec8b49;
+    --accent: #da702c;
 
-    --c-magenta: #e47da8;
+    --c-magenta: #ce5d97;
     --c-yellow: #d0a215;
-    --c-green: #a0af54;
-    --c-red: #f89a8a;
-    --c-blue: #92bfdb;
+    --c-green: #879a39;
+    --c-red: #e8705f;
+    --c-blue: #4385be;
     --on-accent: #100f0f;
     color-scheme: dark;
   }
@@ -158,15 +158,15 @@
 
   /* ---------- Accent colours (picker next to the theme switch) ---------- */
   :root[data-accent="oxblood"] { --accent: #942822; }
-  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #f89a8a; }
-  :root[data-accent="forest"] { --accent: #3d4c07; }
-  :root[data-theme="dark"][data-accent="forest"] { --accent: #a0af54; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #e8705f; }
+  :root[data-accent="forest"] { --accent: #536907; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #879a39; }
   :root[data-accent="ink"] { --accent: #1a4f8c; }
-  :root[data-theme="dark"][data-accent="ink"] { --accent: #92bfdb; }
-  :root[data-accent="ochre"] { --accent: #664d01; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #66a0c8; }
+  :root[data-accent="ochre"] { --accent: #8e6b01; }
   :root[data-theme="dark"][data-accent="ochre"] { --accent: #dfb431; }
   :root[data-accent="plum"] { --accent: #87285e; }
-  :root[data-theme="dark"][data-accent="plum"] { --accent: #e47da8; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #ce5d97; }
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -674,8 +674,8 @@
   .phone .screen { padding: 28px 14px 20px; }
   .phone p { margin: 0 !important; font: inherit; }
   .phone .day { font-weight: 900; font-size: 21px; line-height: 28px; }
-  .phone .none { padding: 48px 0; text-align: center; color: #575653; font-size: 15px; }
-  .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #575653; }
+  .phone .none { padding: 48px 0; text-align: center; color: #6f6e69; font-size: 15px; }
+  .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #6f6e69; }
   .phone .w { background: #fffcf0; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .phone .w.drag { position: relative; z-index: 2; cursor: grabbing; box-shadow: 0 10px 28px rgba(16,15,15,.2); }
   .phone .w[hidden] { display: none; }
@@ -684,7 +684,7 @@
   .phone h4 { margin: 0 0 12px; font-weight: 900; font-size: 20px; line-height: 26px; color: #100f0f; }
   .phone .w { position: relative; }
   .phone .move { position: absolute; top: 6px; right: 6px; display: flex; }
-  .phone .move button { width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 17px; line-height: 44px; color: #575653; cursor: pointer; }
+  .phone .move button { width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 17px; line-height: 44px; color: #6f6e69; cursor: pointer; }
   .phone .move button:hover { color: #100f0f; }
   .phone :focus-visible { outline-color: #100f0f; outline-offset: -4px; }
   .phone b { color: #100f0f; font-weight: 700; }
@@ -703,10 +703,10 @@
   .mi b { font-size: 14px; }
   .mi > i { display: block; height: 7px; margin-top: 5px; border-radius: 4px; background: #cecdc3; overflow: hidden; }
   .mi > i > i { display: block; height: 100%; background: #66800b; }
-  .phone .row { color: #403e3c; padding: 10px 12px; border-radius: 10px; background: #f2f0e5; }
+  .phone .row { color: #575653; padding: 10px 12px; border-radius: 10px; background: #f2f0e5; }
   .phone .row + .row { margin-top: 6px; }
   .phone .row b { display: block; font-size: 15px; line-height: 20px; }
-  .phone .row small { font-size: 12px; font-weight: 400; color: #403e3c; }
+  .phone .row small { font-size: 12px; font-weight: 400; color: #575653; }
   .phone .pick { display: grid; grid-template-columns: 12px 1fr 40px 40px; gap: 7px; align-items: center; }
   .phone .pick em { font-style: normal; font-weight: 700; }
   .phone .pick .ring b { font-size: 10px; line-height: 12px; }
@@ -715,7 +715,7 @@
   .mo { font-weight: 700 !important; color: #100f0f; }
   .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; margin-top: 8px; text-align: center; font-size: 11px; line-height: 24px; }
   .days span { width: 24px; height: 24px; margin-inline: auto; border-radius: 50%; }
-  .days .on { background: #3d4c07; color: #fffcf0; }
+  .days .on { background: #536907; color: #fffcf0; }
   .days .now { background: #cecdc3; color: #100f0f; }
 
   /* ---------- Next project ---------- */
@@ -812,14 +812,19 @@
         <a class="pill" href="../playground.html">Playground</a>
         <a class="pill" href="../philosophy.html">Philosophy</a>
       </nav>
-      <button class="switch" id="motion" type="button" role="switch" aria-checked="false" aria-keyshortcuts="R">
-        <span>Reduce motion</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
-      </button>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode">
-        <span class="mode-knob"></span>
-        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
-        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
-      </button>
+      <div class="toggles">
+        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Reduce motion (R)" aria-keyshortcuts="R">
+          <span class="motion-knob" aria-hidden="true">R</span>
+          <svg class="motion-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11" cy="8" r="3.4"/><path class="waves" d="M1.2 5q1.2-1 2.4 0t2.4 0M.6 8q1.2-1 2.4 0t2.4 0M1.2 11q1.2-1 2.4 0t2.4 0"/></svg>
+          <span class="toggle-label" aria-hidden="true">Reduce motion</span>
+        </button>
+        <button class="mode toggle" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode (M)">
+          <span class="mode-knob" aria-hidden="true">M</span>
+          <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+          <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span class="toggle-label" aria-hidden="true">Dark mode</span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -956,12 +961,12 @@
       <span>Keyboard shortcuts</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
     </button>
     <div class="accents" role="group" aria-label="Accent colour">
-        <button class="dot" type="button" data-accent="rust" style="--sw:#71320d; --sw-d:#ec8b49" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#f89a8a" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="forest" style="--sw:#3d4c07; --sw-d:#a0af54" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#92bfdb" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ochre" style="--sw:#664d01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#e47da8" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#e8705f" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#536907; --sw-d:#879a39" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#66a0c8" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#8e6b01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#ce5d97" aria-label="Plum" title="Plum" aria-pressed="false"></button>
     </div>
   </div>
 </footer>

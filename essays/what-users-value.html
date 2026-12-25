@@ -34,15 +34,15 @@
   :root {
     --bg: #fffcf0;
     --tx: #100f0f;
-    --tx-2: #575653;
+    --tx-2: #6f6e69;
     --tx-soft: #403e3c; /* Flexoki base-800 */
     --ui: #e6e4d9;
-    --accent: #71320d;
+    --accent: #bc5215;
 
-    --c-magenta: #87285e;
-    --c-yellow: #664d01;
-    --c-green: #3d4c07;
-    --c-red: #942822;
+    --c-magenta: #a02f6f;
+    --c-yellow: #8e6b01;
+    --c-green: #536907;
+    --c-red: #af3029;
 
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --sans: "General Sans", "General Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -61,15 +61,15 @@
   :root[data-theme="dark"] {
     --bg: #100f0f;
     --tx: #cecdc3;
-    --tx-2: #9f9d96;
+    --tx-2: #878580;
     --tx-soft: #b7b5ac; /* Flexoki base-300 */
     --ui: #282726;
-    --accent: #ec8b49;
+    --accent: #da702c;
 
-    --c-magenta: #e47da8;
+    --c-magenta: #ce5d97;
     --c-yellow: #d0a215;
-    --c-green: #a0af54;
-    --c-red: #f89a8a;
+    --c-green: #879a39;
+    --c-red: #e8705f;
     --on-accent: #100f0f;
     color-scheme: dark;
   }
@@ -149,15 +149,15 @@
   /* Light / dark switch */
   /* ---------- Accent colours (picker next to the theme switch) ---------- */
   :root[data-accent="oxblood"] { --accent: #942822; }
-  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #f89a8a; }
-  :root[data-accent="forest"] { --accent: #3d4c07; }
-  :root[data-theme="dark"][data-accent="forest"] { --accent: #a0af54; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #e8705f; }
+  :root[data-accent="forest"] { --accent: #536907; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #879a39; }
   :root[data-accent="ink"] { --accent: #1a4f8c; }
-  :root[data-theme="dark"][data-accent="ink"] { --accent: #92bfdb; }
-  :root[data-accent="ochre"] { --accent: #664d01; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #66a0c8; }
+  :root[data-accent="ochre"] { --accent: #8e6b01; }
   :root[data-theme="dark"][data-accent="ochre"] { --accent: #dfb431; }
   :root[data-accent="plum"] { --accent: #87285e; }
-  :root[data-theme="dark"][data-accent="plum"] { --accent: #e47da8; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #ce5d97; }
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -495,14 +495,19 @@
         <a class="pill" href="../playground.html">Playground</a>
         <a class="pill" href="../philosophy.html" aria-current="true">Philosophy</a>
       </nav>
-      <button class="switch" id="motion" type="button" role="switch" aria-checked="false" aria-keyshortcuts="R">
-        <span>Reduce motion</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
-      </button>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode">
-        <span class="mode-knob"></span>
-        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
-        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
-      </button>
+      <div class="toggles">
+        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Reduce motion (R)" aria-keyshortcuts="R">
+          <span class="motion-knob" aria-hidden="true">R</span>
+          <svg class="motion-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11" cy="8" r="3.4"/><path class="waves" d="M1.2 5q1.2-1 2.4 0t2.4 0M.6 8q1.2-1 2.4 0t2.4 0M1.2 11q1.2-1 2.4 0t2.4 0"/></svg>
+          <span class="toggle-label" aria-hidden="true">Reduce motion</span>
+        </button>
+        <button class="mode toggle" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode (M)">
+          <span class="mode-knob" aria-hidden="true">M</span>
+          <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+          <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span class="toggle-label" aria-hidden="true">Dark mode</span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -530,12 +535,12 @@
       <span>Keyboard shortcuts</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
     </button>
     <div class="accents" role="group" aria-label="Accent colour">
-        <button class="dot" type="button" data-accent="rust" style="--sw:#71320d; --sw-d:#ec8b49" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#f89a8a" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="forest" style="--sw:#3d4c07; --sw-d:#a0af54" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#92bfdb" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ochre" style="--sw:#664d01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#e47da8" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#e8705f" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#536907; --sw-d:#879a39" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#66a0c8" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#8e6b01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#ce5d97" aria-label="Plum" title="Plum" aria-pressed="false"></button>
     </div>
   </div>
 </footer>

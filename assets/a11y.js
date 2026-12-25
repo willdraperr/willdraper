@@ -17,6 +17,27 @@
   status.setAttribute('role', 'status');
   document.body.appendChild(status);
 
+  /* Toast for motion only: theme and accent changes are already visible */
+  var toast = document.createElement('div'), toastTimer = 0;
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  function showToast(text) {
+    clearTimeout(toastTimer);
+    toast.textContent = text;
+    toast.classList.add('on');
+    toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 3000);
+  }
+
+  /* Escape hides a toggle's hover label until the pointer or focus comes back */
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.toggle'));
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') toggles.forEach(function (t) { t.classList.add('shut'); });
+  });
+  toggles.forEach(function (t) {
+    ['mouseenter', 'focus'].forEach(function (n) { t.addEventListener(n, function () { t.classList.remove('shut'); }); });
+  });
+
   /* Accent */
   function accent() { return root.getAttribute('data-accent') || 'rust'; }
   function syncDots() {
@@ -42,18 +63,22 @@
       root.setAttribute('data-motion', next);
       save('motion', next);
       motion.setAttribute('aria-checked', String(next === 'reduce'));
+      showToast('Reduced motion turned ' + (next === 'reduce' ? 'on' : 'off'));
       document.dispatchEvent(new Event('motionchange'));
     });
   }
 
   /* Shortcuts */
   if (!keys) return;
-  function syncKeys() { keys.setAttribute('aria-checked', String(load('shortcuts') !== 'off')); }
-  syncKeys();
+  function syncKeys(on) {
+    keys.setAttribute('aria-checked', String(on));
+    root.setAttribute('data-shortcuts', on ? 'on' : 'off'); // hides the letters on the toggles
+  }
+  syncKeys(load('shortcuts') !== 'off');
   keys.addEventListener('click', function () {
     var on = keys.getAttribute('aria-checked') === 'true';
     save('shortcuts', on ? 'off' : 'on');
-    keys.setAttribute('aria-checked', String(!on));
+    syncKeys(!on);
   });
   document.addEventListener('keydown', function (e) {
     var k = (e.key || '').toLowerCase();
@@ -66,7 +91,6 @@
       status.textContent = root.getAttribute('data-theme') === 'dark' ? 'Dark mode' : 'Light mode';
     } else if (k === 'r') {
       motion.click();
-      status.textContent = reduced() ? 'Reduced motion on' : 'Reduced motion off';
     } else {
       var i = dots.findIndex(function (d) { return d.getAttribute('data-accent') === accent(); });
       var d = dots[(i + 1) % dots.length];
