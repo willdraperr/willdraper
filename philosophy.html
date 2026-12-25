@@ -31,6 +31,7 @@
     --bg: #fffcf0;
     --tx: #100f0f;
     --tx-2: #6f6e69;
+    --tx-soft: #403e3c; /* Flexoki base-800 */
     --ui: #e6e4d9;
     --accent: #bc5215;
 
@@ -56,6 +57,7 @@
     --bg: #100f0f;
     --tx: #cecdc3;
     --tx-2: #878580;
+    --tx-soft: #b7b5ac; /* Flexoki base-300 */
     --ui: #282726;
     --accent: #da702c;
 
@@ -230,9 +232,17 @@
   :root[data-theme="dark"] .mode-icon.moon { display: none; }
   :root[data-theme="dark"] .mode-icon.sun { display: block; }
 
-  .soon { max-width: 640px; margin: 0 auto; padding: 96px 24px 160px; text-align: center; }
-  .soon h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
-  .soon p { margin-top: 16px; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--tx-2); }
+  /* ---------- Essay list ---------- */
+  .essays { max-width: 42rem; margin: 0 auto; padding: 72px 24px 160px; }
+  .essays h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+  .essays > p { margin-top: 16px; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--tx-soft); }
+  .essays ul { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--ui); }
+  .essays li a { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--ui); }
+  .essays h2 { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; font-weight: 600; text-wrap: balance; }
+  .essays li a:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .essays .date { font-family: var(--mono); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--tx-soft); }
+  .essays li p { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.5; color: var(--tx-soft); }
+  @media (max-width: 480px) { .essays li a { grid-template-columns: 5rem minmax(0, 1fr); } .essays h2 { font-size: 21px; line-height: 28px; } }
 
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
@@ -486,9 +496,18 @@
   </div>
 </header>
 
-<main class="soon">
+<main class="essays">
   <h1>Product philosophy</h1>
-  <p>Essays on how I think about products. First one coming soon.</p>
+  <p>Essays on how I think about products.</p>
+  <ul>
+    <li><a href="essays/what-users-value.html">
+      <time class="date" datetime="2026-12">2026-12</time>
+      <div>
+        <h2>Good products understand what their users value</h2>
+        <p>What Linear, Duolingo and Claude have in common, and what Canvas is missing.</p>
+      </div>
+    </a></li>
+  </ul>
 </main>
 
 <!-- Footer -->
