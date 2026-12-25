@@ -17,6 +17,10 @@
     try { a = localStorage.getItem('accent'); } catch (e) {}
     if (a === 'rust') document.documentElement.removeAttribute('data-accent');
     else if (a) document.documentElement.setAttribute('data-accent', a);
+    var m = null;
+    try { m = localStorage.getItem('motion'); } catch (e) {}
+    if (m !== 'reduce' && m !== 'full') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+    document.documentElement.setAttribute('data-motion', m);
   })();
 </script>
 
@@ -30,14 +34,14 @@
   :root {
     --bg: #fffcf0;
     --tx: #100f0f;
-    --tx-2: #6f6e69;
+    --tx-2: #575653;
     --ui: #e6e4d9;
-    --accent: #bc5215;
+    --accent: #71320d;
 
-    --c-magenta: #a02f6f;
-    --c-yellow: #ad8301;
-    --c-green: #66800b;
-    --c-red: #af3029;
+    --c-magenta: #87285e;
+    --c-yellow: #664d01;
+    --c-green: #3d4c07;
+    --c-red: #942822;
 
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --sans: "General Sans", "General Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -56,14 +60,14 @@
   :root[data-theme="dark"] {
     --bg: #100f0f;
     --tx: #cecdc3;
-    --tx-2: #878580;
+    --tx-2: #9f9d96;
     --ui: #282726;
-    --accent: #da702c;
+    --accent: #ec8b49;
 
-    --c-magenta: #ce5d97;
+    --c-magenta: #e47da8;
     --c-yellow: #d0a215;
-    --c-green: #879a39;
-    --c-red: #d14d41;
+    --c-green: #a0af54;
+    --c-red: #f89a8a;
     --on-accent: #100f0f;
     color-scheme: dark;
   }
@@ -89,10 +93,6 @@
   .sr-only {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
   }
 
   /* ---------- Nav ---------- */
@@ -146,16 +146,16 @@
 
   /* Light / dark switch */
   /* ---------- Accent colours (picker next to the theme switch) ---------- */
-  :root[data-accent="oxblood"] { --accent: #9b1c31; }
-  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #d0475d; }
-  :root[data-accent="forest"] { --accent: #2e6b3c; }
-  :root[data-theme="dark"][data-accent="forest"] { --accent: #5ea86d; }
-  :root[data-accent="ink"] { --accent: #1d4f91; }
-  :root[data-theme="dark"][data-accent="ink"] { --accent: #5a91dc; }
-  :root[data-accent="ochre"] { --accent: #b5790a; --on-accent: #100f0f; }
-  :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
-  :root[data-accent="plum"] { --accent: #76306f; }
-  :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
+  :root[data-accent="oxblood"] { --accent: #942822; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #f89a8a; }
+  :root[data-accent="forest"] { --accent: #3d4c07; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #a0af54; }
+  :root[data-accent="ink"] { --accent: #1a4f8c; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #92bfdb; }
+  :root[data-accent="ochre"] { --accent: #664d01; }
+  :root[data-theme="dark"][data-accent="ochre"] { --accent: #dfb431; }
+  :root[data-accent="plum"] { --accent: #87285e; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #e47da8; }
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -307,7 +307,10 @@
     line-height: 17px;
     font-weight: 500;
     text-align: center;
-    color: #fffcf0;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--tx);
   }
 
   .stage:has(.obj:hover) .obj:not(:hover) .thing,
@@ -333,6 +336,7 @@
   }
   .obj.below .quote { bottom: auto; top: calc(100% + 12px); transform: translate(-50%, -8px); }
   .obj:hover .quote, .obj:focus-visible .quote, .obj.open .quote { opacity: 1; transform: translate(-50%, 0); }
+  .obj.shut .quote { opacity: 0; }
   .q-text {
     display: block;
     font-family: var(--serif);
@@ -387,9 +391,12 @@
     .nav-links .pill { padding: 5px 10px; font-size: 14px; }
   }
 </style>
+<link rel="stylesheet" href="assets/a11y.css">
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="nav-inner">
     <a class="logo" href="index.html">Will Draper</a>
@@ -399,7 +406,10 @@
         <a class="pill" href="playground.html" aria-current="page">Playground</a>
         <a class="pill" href="philosophy.html">Philosophy</a>
       </nav>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <button class="switch" id="motion" type="button" role="switch" aria-checked="false" aria-keyshortcuts="R">
+        <span>Reduce motion</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode">
         <span class="mode-knob"></span>
         <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
         <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
@@ -408,67 +418,69 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <h1 class="sr-only">Playground: things that say something about me</h1>
 
   <!-- Each object: put a cutout PNG (transparent background, about 800x800) at
        assets/playground/<name>.png. Move it with --x and --y, size it with --s.
-       The quote box shows on hover, keyboard focus, or tap. -->
+       The quote box shows on hover, keyboard focus, or tap.
+       ph-label is also the name screen readers use, so keep it (without brackets)
+       after the PNG is in. The PNG keeps alt="" so the name is not read twice. -->
   <div class="stage" id="stage">
-    <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41" aria-describedby="q-ball">
+    <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41" aria-labelledby="n-ball" aria-describedby="q-ball">
       <span class="thing">
         <img src="assets/playground/ball.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[A ball from your sport]</span>
+        <span class="ph-label" id="n-ball">[A ball from your sport]</span>
       </span>
       <span class="quote" id="q-ball" role="tooltip">
         <span class="q-text">“[How playing this sport shaped the way you work on a team.]”</span>
         <span class="q-by">[Sport] · [Years played]</span>
       </span>
     </button>
-    <button class="obj pennant" type="button" style="--x:44%; --y:18%; --s:170px; --c:#205ea6" aria-describedby="q-pennant">
+    <button class="obj pennant" type="button" style="--x:44%; --y:18%; --s:170px; --c:#205ea6" aria-labelledby="n-pennant" aria-describedby="q-pennant">
       <span class="thing">
         <img src="assets/playground/pennant.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[Michigan pennant]</span>
+        <span class="ph-label" id="n-pennant">[Michigan pennant]</span>
       </span>
       <span class="quote" id="q-pennant" role="tooltip">
         <span class="q-text">“[Why you chose Michigan, or what it taught you.]”</span>
         <span class="q-by">University of Michigan</span>
       </span>
     </button>
-    <button class="obj rounded" type="button" style="--x:74%; --y:26%; --s:130px; --c:#66800b" aria-describedby="q-app">
+    <button class="obj rounded" type="button" style="--x:74%; --y:26%; --s:130px; --c:#66800b" aria-labelledby="n-app" aria-describedby="q-app">
       <span class="thing">
         <img src="assets/playground/app.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[NutriNav app icon]</span>
+        <span class="ph-label" id="n-app">[NutriNav app icon]</span>
       </span>
       <span class="quote" id="q-app" role="tooltip">
         <span class="q-text">“[The moment you realised NutriNav needed to exist.]”</span>
         <span class="q-by">NutriNav</span>
       </span>
     </button>
-    <button class="obj rect" type="button" style="--x:26%; --y:66%; --s:160px; --c:#ad8301" aria-describedby="q-notebook">
+    <button class="obj rect" type="button" style="--x:26%; --y:66%; --s:160px; --c:#ad8301" aria-labelledby="n-notebook" aria-describedby="q-notebook">
       <span class="thing">
         <img src="assets/playground/notebook.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[Your sketchbook]</span>
+        <span class="ph-label" id="n-notebook">[Your sketchbook]</span>
       </span>
       <span class="quote" id="q-notebook" role="tooltip">
         <span class="q-text">“[How you think on paper before you open Figma.]”</span>
         <span class="q-by">[What you keep in it]</span>
       </span>
     </button>
-    <button class="obj capsule" type="button" style="--x:56%; --y:62%; --s:170px; --c:#bc5215" aria-describedby="q-shoe">
+    <button class="obj capsule" type="button" style="--x:56%; --y:62%; --s:170px; --c:#bc5215" aria-labelledby="n-shoe" aria-describedby="q-shoe">
       <span class="thing">
         <img src="assets/playground/shoe.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[Running shoe]</span>
+        <span class="ph-label" id="n-shoe">[Running shoe]</span>
       </span>
       <span class="quote" id="q-shoe" role="tooltip">
         <span class="q-text">“[What a routine like running says about how you build products.]”</span>
         <span class="q-by">[Your routine]</span>
       </span>
     </button>
-    <button class="obj circle" type="button" style="--x:84%; --y:68%; --s:130px; --c:#a02f6f" aria-describedby="q-headphones">
+    <button class="obj circle" type="button" style="--x:84%; --y:68%; --s:130px; --c:#a02f6f" aria-labelledby="n-headphones" aria-describedby="q-headphones">
       <span class="thing">
         <img src="assets/playground/headphones.png" alt="" onerror="this.remove()">
-        <span class="ph-label">[Headphones]</span>
+        <span class="ph-label" id="n-headphones">[Headphones]</span>
       </span>
       <span class="quote" id="q-headphones" role="tooltip">
         <span class="q-text">“[What you listen to while you work, and why.]”</span>
@@ -483,13 +495,16 @@
 <footer class="foot">
   <div class="foot-inner">
     <a href="mailto:willdraper4@gmail.com">willdraper4@gmail.com</a>
+    <button class="switch" id="shortcuts" type="button" role="switch" aria-checked="true" title="M: light or dark. C: next accent. R: reduce motion.">
+      <span>Keyboard shortcuts</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
+    </button>
     <div class="accents" role="group" aria-label="Accent colour">
-        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="rust" style="--sw:#71320d; --sw-d:#ec8b49" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#f89a8a" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#3d4c07; --sw-d:#a0af54" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#92bfdb" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#664d01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#e47da8" aria-label="Plum" title="Plum" aria-pressed="false"></button>
     </div>
   </div>
 </footer>
@@ -524,49 +539,24 @@
         e.stopPropagation();
         var open = !o.classList.contains('open');
         closeAll(o);
+        o.classList.remove('shut');
         o.classList.toggle('open', open);
       });
-      o.addEventListener('mouseenter', function () {
-        var r = o.getBoundingClientRect();
-        o.classList.toggle('below', r.top < 220);
-      });
+      /* Keyboard focus places the quote the same way as the mouse */
+      function place() {
+        o.classList.remove('shut');
+        o.classList.toggle('below', o.getBoundingClientRect().top < 220);
+      }
+      o.addEventListener('mouseenter', place);
+      o.addEventListener('focus', place);
     });
     document.addEventListener('click', function () { closeAll(null); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; closeAll(null); objs.forEach(function (o) { o.classList.add('shut'); }); });
   })();
 </script>
 
-<script>
-  /* Accent dots. The M key switches light / dark, and the C key moves to the next accent */
-  (function () {
-    var root = document.documentElement;
-    var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
-    function current() { return root.getAttribute('data-accent') || 'rust'; }
-    function sync() {
-      dots.forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-accent') === current() ? 'true' : 'false'); });
-    }
-    sync();
-    dots.forEach(function (d) {
-      d.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var a = d.getAttribute('data-accent');
-        if (a === 'rust') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
-        try { localStorage.setItem('accent', a); } catch (err) {}
-        sync();
-      });
-    });
-    document.addEventListener('keydown', function (e) {
-      var k = (e.key || '').toLowerCase();
-      if ((k !== 'm' && k !== 'c') || e.metaKey || e.ctrlKey || e.altKey) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (k === 'm') { document.getElementById('mode').click(); return; }
-      if (e.repeat) return;
-      var i = dots.findIndex(function (d) { return d.getAttribute('data-accent') === current(); });
-      dots[(i + 1) % dots.length].click();
-    });
-  })();
-</script>
+
+<script src="assets/a11y.js"></script>
 
 </body>
 </html>

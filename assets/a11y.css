@@ -1,0 +1,124 @@
+/* Accessibility layer shared by every page. Load it after the page's own <style>.
+   Colours are all Flexoki; contrast targets are WCAG AAA (7:1 text, 3:1 controls). */
+
+/* ---------- Secondary text on tinted figure panels needs one step more contrast ---------- */
+.stage { --tx-2: #403e3c; --tx-3: #403e3c; }                             /* base-800 */
+:root[data-theme="dark"] .stage { --tx-2: #b7b5ac; --tx-3: #b7b5ac; }    /* base-300 */
+
+/* ---------- Skip link ---------- */
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--tx);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 24px;
+  transform: translateY(-80px);
+}
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+
+/* ---------- Labelled switches: Reduce motion (nav), Keyboard shortcuts (footer) ---------- */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switch:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--ui);
+}
+.knob {
+  position: absolute;
+  top: 1.5px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tx-2);
+  transition: transform .2s ease, background-color .2s;
+}
+.switch[aria-checked="true"] .knob { transform: translateX(20px); background: var(--accent); }
+.foot .switch { margin-left: auto; color: var(--tx-2); }
+
+/* Edges of controls, and which one is selected, reach 3:1 */
+.track, .mode { box-shadow: 0 0 0 1px var(--tx-2); }
+.pill[aria-current], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--tx-2); }
+.seg button[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--tx-2); }
+.chips span, .pages button { border-color: var(--tx-2); }
+.pages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+/* ---------- Bigger targets without changing how things look ---------- */
+.mode::after { inset: -13px -6px; }
+.logo, .pill { position: relative; }
+.logo::after { content: ""; position: absolute; inset: -6px 0; }
+.pill::after { content: ""; position: absolute; inset: -6px 0; }
+.accents { gap: 18px; }
+.dot { opacity: 1; }
+.dot::after { inset: -17px -9px; }
+.foot a { display: inline-block; padding-block: 11px; }
+.seg button { min-height: 44px; }
+.pages button { position: relative; }
+.pages button::after { content: ""; position: absolute; inset: -8px 0; }
+.chips { row-gap: 12px; }
+.chips span { min-height: 44px; padding-block: 11px; }
+.build label { min-height: 44px; }
+
+/* The sticky index must not cover what has focus */
+@media (max-width: 1180px) { html { scroll-padding-top: 80px; } }
+
+/* ---------- Reduced motion. data-motion is set in each page's <head>:
+              the saved choice, or the device setting if there is none ---------- */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after { transition: none !important; animation: none !important; }
+:root[data-motion="reduce"] .card:hover .art img,
+:root[data-motion="reduce"] .obj .thing,
+:root[data-motion="reduce"] .dot:hover { transform: none; }
+:root:not([data-motion="full"]) .chart .draw { stroke-dashoffset: 0; }
+:root:not([data-motion="full"]) .chart :is(.end, .end-label) { opacity: 1; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+/* Windows high contrast drops background colours, so draw the parts that rely on them */
+@media (forced-colors: active) {
+  .knob, .mode-knob, .dot, .skip { forced-color-adjust: none; }
+  .track, .mode { border: 1px solid ButtonText; }
+  .knob, .mode-knob { background: ButtonText; }
+  .pill[aria-current], .pill[aria-pressed="true"], .seg button[aria-pressed="true"], .pages button[aria-pressed="true"] { border: 2px solid Highlight; }
+  .chips input:checked + span { border: 2px solid Highlight; }
+}
+
+/* ---------- Nav: links drop to their own row before anything gets squeezed ---------- */
+@media (max-width: 900px) {
+  .nav { height: auto; padding-block: 16px; }
+  .nav-inner { flex-wrap: wrap; row-gap: 10px; column-gap: 16px; }
+  .nav-right { display: contents; }
+  .nav-links { order: 3; width: 100%; gap: 8px; }
+  .nav .switch { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .nav .switch { font-size: 14px; }
+  .nav-links { flex-wrap: wrap; }
+}

@@ -17,6 +17,10 @@
     try { a = localStorage.getItem('accent'); } catch (e) {}
     if (a === 'rust') document.documentElement.removeAttribute('data-accent');
     else if (a) document.documentElement.setAttribute('data-accent', a);
+    var m = null;
+    try { m = localStorage.getItem('motion'); } catch (e) {}
+    if (m !== 'reduce' && m !== 'full') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
+    document.documentElement.setAttribute('data-motion', m);
   })();
 </script>
 
@@ -31,17 +35,17 @@
     --bg: #fffcf0;
     --bg-2: #f2f0e5;
     --tx: #100f0f;
-    --tx-2: #6f6e69;
-    --tx-3: #9f9d96;
+    --tx-2: #575653;
+    --tx-3: #575653;
     --ui: #e6e4d9;
     --ui-2: #dad8ce;
-    --accent: #bc5215;
+    --accent: #71320d;
 
-    --c-magenta: #a02f6f;
-    --c-yellow: #ad8301;
-    --c-green: #66800b;
-    --c-red: #af3029;
-    --c-blue: #205ea6;
+    --c-magenta: #87285e;
+    --c-yellow: #664d01;
+    --c-green: #3d4c07;
+    --c-red: #942822;
+    --c-blue: #1a4f8c;
 
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --sans: "General Sans", "General Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -61,17 +65,17 @@
     --bg: #100f0f;
     --bg-2: #1c1b1a;
     --tx: #cecdc3;
-    --tx-2: #878580;
-    --tx-3: #575653;
+    --tx-2: #9f9d96;
+    --tx-3: #9f9d96;
     --ui: #282726;
     --ui-2: #343331;
-    --accent: #da702c;
+    --accent: #ec8b49;
 
-    --c-magenta: #ce5d97;
+    --c-magenta: #e47da8;
     --c-yellow: #d0a215;
-    --c-green: #879a39;
-    --c-red: #d14d41;
-    --c-blue: #4385be;
+    --c-green: #a0af54;
+    --c-red: #f89a8a;
+    --c-blue: #92bfdb;
     --on-accent: #100f0f;
     color-scheme: dark;
   }
@@ -79,9 +83,7 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   html { scroll-padding-top: 32px; }
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
+  :root[data-motion="full"] { scroll-behavior: smooth; }
 
   body {
     margin: 0;
@@ -100,8 +102,9 @@
   /* Highlighted text: solid accent, one text colour for links, gray and coloured text */
   ::selection { background: var(--accent); color: var(--on-accent); }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
   /* ---------- Nav (same as homepage) ---------- */
@@ -154,16 +157,16 @@
   .pill[aria-current="page"], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--ui); }
 
   /* ---------- Accent colours (picker next to the theme switch) ---------- */
-  :root[data-accent="oxblood"] { --accent: #9b1c31; }
-  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #d0475d; }
-  :root[data-accent="forest"] { --accent: #2e6b3c; }
-  :root[data-theme="dark"][data-accent="forest"] { --accent: #5ea86d; }
-  :root[data-accent="ink"] { --accent: #1d4f91; }
-  :root[data-theme="dark"][data-accent="ink"] { --accent: #5a91dc; }
-  :root[data-accent="ochre"] { --accent: #b5790a; --on-accent: #100f0f; }
-  :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
-  :root[data-accent="plum"] { --accent: #76306f; }
-  :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
+  :root[data-accent="oxblood"] { --accent: #942822; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #f89a8a; }
+  :root[data-accent="forest"] { --accent: #3d4c07; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #a0af54; }
+  :root[data-accent="ink"] { --accent: #1a4f8c; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #92bfdb; }
+  :root[data-accent="ochre"] { --accent: #664d01; }
+  :root[data-theme="dark"][data-accent="ochre"] { --accent: #dfb431; }
+  :root[data-accent="plum"] { --accent: #87285e; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #e47da8; }
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -457,7 +460,7 @@
     background: var(--ui);
     background-image: var(--noise);
     background-blend-mode: soft-light;
-    color: var(--tx-2);
+    color: var(--tx);
     font-family: var(--mono);
     font-size: 13px;
     text-align: center;
@@ -466,9 +469,8 @@
   .ph img { width: 100%; height: 100%; object-fit: cover; }
 
   /* Figures rise in as you reach them */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  .reveal { transition: opacity .7s ease, transform .7s ease; }
+  :root[data-motion="full"] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
 
   /* Figure: hover labels */
   .hotspots .ph { aspect-ratio: 16 / 10; }
@@ -482,7 +484,7 @@
     border: 0;
     border-radius: 50%;
     background: var(--accent);
-    color: #fffcf0;
+    color: var(--on-accent);
     font-family: var(--mono);
     font-size: 12px;
     cursor: pointer;
@@ -556,7 +558,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--accent);
-    color: #fffcf0;
+    color: var(--on-accent);
     font-size: 18px;
   }
   .compare input {
@@ -635,7 +637,7 @@
   .chart .legend i.b { background: var(--tx-3); }
 
   /* Figure: research */
-  .research { --dot: var(--ui-2); --half: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+  .research { --dot: var(--ui-2); --half: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
   .research .k { font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 18px; color: var(--tx-2); text-transform: uppercase; letter-spacing: .04em; }
   .research .say { margin-top: 10px; font-weight: 600; font-size: 22px; line-height: 30px; }
   .research .zoom { margin-top: 22px; }
@@ -672,14 +674,19 @@
   .phone .screen { padding: 28px 14px 20px; }
   .phone p { margin: 0 !important; font: inherit; }
   .phone .day { font-weight: 900; font-size: 21px; line-height: 28px; }
-  .phone .none { padding: 48px 0; text-align: center; color: #6f6e69; font-size: 15px; }
-  .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #6f6e69; }
+  .phone .none { padding: 48px 0; text-align: center; color: #575653; font-size: 15px; }
+  .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #575653; }
   .phone .w { background: #fffcf0; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .phone .w.drag { position: relative; z-index: 2; cursor: grabbing; box-shadow: 0 10px 28px rgba(16,15,15,.2); }
   .phone .w[hidden] { display: none; }
   .phone .w.new { animation: pop .35s ease; }
   @keyframes pop { from { opacity: 0; transform: scale(.96); } }
   .phone h4 { margin: 0 0 12px; font-weight: 900; font-size: 20px; line-height: 26px; color: #100f0f; }
+  .phone .w { position: relative; }
+  .phone .move { position: absolute; top: 6px; right: 6px; display: flex; }
+  .phone .move button { width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 17px; line-height: 44px; color: #575653; cursor: pointer; }
+  .phone .move button:hover { color: #100f0f; }
+  .phone :focus-visible { outline-color: #100f0f; outline-offset: -4px; }
   .phone b { color: #100f0f; font-weight: 700; }
   .ring { position: relative; display: block; }
   .ring svg { display: block; width: 100%; }
@@ -696,10 +703,10 @@
   .mi b { font-size: 14px; }
   .mi > i { display: block; height: 7px; margin-top: 5px; border-radius: 4px; background: #cecdc3; overflow: hidden; }
   .mi > i > i { display: block; height: 100%; background: #66800b; }
-  .phone .row { padding: 10px 12px; border-radius: 10px; background: #f2f0e5; }
+  .phone .row { color: #403e3c; padding: 10px 12px; border-radius: 10px; background: #f2f0e5; }
   .phone .row + .row { margin-top: 6px; }
   .phone .row b { display: block; font-size: 15px; line-height: 20px; }
-  .phone .row small { font-size: 12px; font-weight: 400; color: #6f6e69; }
+  .phone .row small { font-size: 12px; font-weight: 400; color: #403e3c; }
   .phone .pick { display: grid; grid-template-columns: 12px 1fr 40px 40px; gap: 7px; align-items: center; }
   .phone .pick em { font-style: normal; font-weight: 700; }
   .phone .pick .ring b { font-size: 10px; line-height: 12px; }
@@ -708,7 +715,7 @@
   .mo { font-weight: 700 !important; color: #100f0f; }
   .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; margin-top: 8px; text-align: center; font-size: 11px; line-height: 24px; }
   .days span { width: 24px; height: 24px; margin-inline: auto; border-radius: 50%; }
-  .days .on { background: #66800b; color: #fffcf0; }
+  .days .on { background: #3d4c07; color: #fffcf0; }
   .days .now { background: #cecdc3; color: #100f0f; }
 
   /* ---------- Next project ---------- */
@@ -790,20 +797,25 @@
     .nav-links .pill { padding: 5px 11px; font-size: 14px; }
   }
 </style>
+<link rel="stylesheet" href="../assets/a11y.css">
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="nav-inner">
     <a class="logo" href="../index.html">Will Draper</a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Main">
-        <a class="pill" href="../index.html">Work</a>
+        <a class="pill" href="../index.html" aria-current="true">Work</a>
         <a class="pill" href="../playground.html">Playground</a>
         <a class="pill" href="../philosophy.html">Philosophy</a>
       </nav>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <button class="switch" id="motion" type="button" role="switch" aria-checked="false" aria-keyshortcuts="R">
+        <span>Reduce motion</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode">
         <span class="mode-knob"></span>
         <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
         <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
@@ -812,9 +824,9 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <header class="a-head">
-    <p class="project"><a href="https://apps.apple.com/us/app/nutrinav-um/id6758485448" target="_blank" rel="noopener">NutriNav</a></p>
+    <p class="project"><a href="https://apps.apple.com/us/app/nutrinav-um/id6758485448" target="_blank" rel="noopener">NutriNav<span class="sr-only"> (opens in a new tab)</span></a></p>
     <h1>Adopting widgetization so students can build their own dashboard</h1>
   </header>
 
@@ -822,7 +834,7 @@
   <div class="banner-wrap">
     <figure class="art banner reveal" style="--slot:#b9c4b6">
       <img src="../assets/art/nutrinav.jpg" alt="Painting of a market stand seen from above, with oranges, pears, tomatoes, figs and berries set out in white paper" onerror="this.remove()">
-      <span class="slot-label">assets/art/nutrinav.jpg</span>
+      <span class="slot-label" aria-hidden="true">assets/art/nutrinav.jpg</span>
     </figure>
     <p class="art-note">Gustave Caillebotte, <em>Fruit Displayed on a Stand</em>, about 1881–82. Like the dining hall, the market stand is full of choices, and NutriNav helps students prioritize their health as they make them.</p>
   </div>
@@ -903,18 +915,19 @@
             <div class="phone" tabindex="0" role="region" aria-label="Dashboard preview">
               <div class="screen">
                 <p class="day">Thursday, July 16</p>
-                <div class="w" data-w="calories"><h4>Calories</h4><div class="cal"><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="10" pathLength="100" stroke-dasharray="43 100" transform="rotate(-90 50 50)"/></svg><span><b>1264</b>remaining</span></span><p>Goal<b>2200 kcal</b>Progress<b>936 kcal</b></p></div></div>
-                <div class="w" data-w="macros"><h4>Macros</h4><div class="mac"><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="10" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>69g</b>Protein</span></span><p>138g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#faeec6" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#dfb431" stroke-width="10" pathLength="100" stroke-dasharray="40 100" transform="rotate(-90 50 50)"/></svg><span><b>120g</b>Carbs</span></span><p>303g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ffe1d5" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#d14d41" stroke-width="10" pathLength="100" stroke-dasharray="41 100" transform="rotate(-90 50 50)"/></svg><span><b>20g</b>Fat</span></span><p>49g total</p></div></div></div>
-                <div class="w" data-w="micros"><h4>Micronutrients</h4><div class="mi"><p><b>Iron</b><span>12 / 18 mg</span></p><i><i style="width:67%"></i></i></div><div class="mi"><p><b>Calcium</b><span>650 / 1300 mg</span></p><i><i style="width:50%"></i></i></div><div class="mi"><p><b>Fiber</b><span>18 / 28 g</span></p><i><i style="width:64%"></i></i></div></div>
-                <div class="w" data-w="trends" hidden><h4>Trends</h4><div class="row"><p>Nutrition Score<b>83</b></p></div><div class="row"><p>Macro Balance<b>160 <small>g</small></b></p></div><div class="row"><p>Net Energy<b>-413 <small>kcal</small></b></p></div></div>
-                <div class="w" data-w="calendar" hidden><h4>Monthly calendar</h4><p class="mo">July 2026</p><div class="days"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><span></span><span></span><span></span><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on">12</span><span class="on">13</span><span class="on">14</span><span class="on">15</span><span class="now">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span></div></div>
-                <div class="w" data-w="picks" hidden><h4>Top Picks</h4><div class="row pick"><em>1</em><p><b>Tuscan Chicken</b>North Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="46.875 100" transform="rotate(-90 50 50)"/></svg><span><b>375</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 50 50)"/></svg><span><b>31g</b></span></span></div><div class="row pick"><em>2</em><p><b>Tofu Veggie Bowl</b>Mosher-Jordan</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="35.0 100" transform="rotate(-90 50 50)"/></svg><span><b>280</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="36 100" transform="rotate(-90 50 50)"/></svg><span><b>18g</b></span></span></div><div class="row pick"><em>3</em><p><b>Banh Mi Sandwich</b>South Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="65.0 100" transform="rotate(-90 50 50)"/></svg><span><b>520</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>25g</b></span></span></div></div>
-                <div class="w" data-w="favorites" hidden><h4>Favorites</h4><div class="row"><p><b>Passion Fruit Cake</b>All dining halls, all day</p></div><div class="row"><p><b>Spaghetti &amp; Meatballs</b>South Quad, dinner</p></div><div class="row"><p><b>Salmon &amp; Gnocchi</b>Not served today</p></div></div>
+                <div class="w" data-w="calories"><h4 aria-level="3">Calories</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Calories up">↑</button><button type="button" data-d="1" aria-label="Move Calories down">↓</button></span><div class="cal"><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="10" pathLength="100" stroke-dasharray="43 100" transform="rotate(-90 50 50)"/></svg><span><b>1264</b>remaining</span></span><p>Goal<b>2200 kcal</b>Progress<b>936 kcal</b></p></div></div>
+                <div class="w" data-w="macros"><h4 aria-level="3">Macros</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Macros up">↑</button><button type="button" data-d="1" aria-label="Move Macros down">↓</button></span><div class="mac"><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="10" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>69g</b>Protein</span></span><p>138g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#faeec6" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#dfb431" stroke-width="10" pathLength="100" stroke-dasharray="40 100" transform="rotate(-90 50 50)"/></svg><span><b>120g</b>Carbs</span></span><p>303g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ffe1d5" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#d14d41" stroke-width="10" pathLength="100" stroke-dasharray="41 100" transform="rotate(-90 50 50)"/></svg><span><b>20g</b>Fat</span></span><p>49g total</p></div></div></div>
+                <div class="w" data-w="micros"><h4 aria-level="3">Micronutrients</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Micronutrients up">↑</button><button type="button" data-d="1" aria-label="Move Micronutrients down">↓</button></span><div class="mi"><p><b>Iron</b><span>12 / 18 mg</span></p><i><i style="width:67%"></i></i></div><div class="mi"><p><b>Calcium</b><span>650 / 1300 mg</span></p><i><i style="width:50%"></i></i></div><div class="mi"><p><b>Fiber</b><span>18 / 28 g</span></p><i><i style="width:64%"></i></i></div></div>
+                <div class="w" data-w="trends" hidden><h4 aria-level="3">Trends</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Trends up">↑</button><button type="button" data-d="1" aria-label="Move Trends down">↓</button></span><div class="row"><p>Nutrition Score<b>83</b></p></div><div class="row"><p>Macro Balance<b>160 <small>g</small></b></p></div><div class="row"><p>Net Energy<b>-413 <small>kcal</small></b></p></div></div>
+                <div class="w" data-w="calendar" hidden><h4 aria-level="3">Monthly calendar</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Monthly calendar up">↑</button><button type="button" data-d="1" aria-label="Move Monthly calendar down">↓</button></span><p class="mo">July 2026</p><div class="days"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><span></span><span></span><span></span><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on">12</span><span class="on">13</span><span class="on">14</span><span class="on">15</span><span class="now">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span></div></div>
+                <div class="w" data-w="picks" hidden><h4 aria-level="3">Top Picks</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Top Picks up">↑</button><button type="button" data-d="1" aria-label="Move Top Picks down">↓</button></span><div class="row pick"><em>1</em><p><b>Tuscan Chicken</b>North Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="46.875 100" transform="rotate(-90 50 50)"/></svg><span><b>375</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 50 50)"/></svg><span><b>31g</b></span></span></div><div class="row pick"><em>2</em><p><b>Tofu Veggie Bowl</b>Mosher-Jordan</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="35.0 100" transform="rotate(-90 50 50)"/></svg><span><b>280</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="36 100" transform="rotate(-90 50 50)"/></svg><span><b>18g</b></span></span></div><div class="row pick"><em>3</em><p><b>Banh Mi Sandwich</b>South Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="65.0 100" transform="rotate(-90 50 50)"/></svg><span><b>520</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>25g</b></span></span></div></div>
+                <div class="w" data-w="favorites" hidden><h4 aria-level="3">Favorites</h4><span class="move"><button type="button" data-d="-1" aria-label="Move Favorites up">↑</button><button type="button" data-d="1" aria-label="Move Favorites down">↓</button></span><div class="row"><p><b>Passion Fruit Cake</b>All dining halls, all day</p></div><div class="row"><p><b>Spaghetti &amp; Meatballs</b>South Quad, dinner</p></div><div class="row"><p><b>Salmon &amp; Gnocchi</b>Not served today</p></div></div>
+                <p class="sr-only" role="status"></p>
                 <p class="none" hidden>Turn on a widget to start building.</p>
               </div>
             </div>
           </div>
-          <figcaption><span class="fig-no">Figure 2</span><span>This is what widgetizing looks like. Turn widgets on and off, and hold and drag to rearrange. Shown with sample data.</span></figcaption>
+          <figcaption><span class="fig-no">Figure 2</span><span>This is what widgetizing looks like. Turn widgets on and off, and drag them or use the arrows to rearrange. Shown with sample data.</span></figcaption>
         </figure>
       </section>
 
@@ -939,13 +952,16 @@
 <footer class="foot">
   <div class="foot-inner">
     <a href="mailto:willdraper4@gmail.com">willdraper4@gmail.com</a>
+    <button class="switch" id="shortcuts" type="button" role="switch" aria-checked="true" title="M: light or dark. C: next accent. R: reduce motion.">
+      <span>Keyboard shortcuts</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
+    </button>
     <div class="accents" role="group" aria-label="Accent colour">
-        <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="rust" style="--sw:#71320d; --sw-d:#ec8b49" aria-label="Rust" title="Rust" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#f89a8a" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#3d4c07; --sw-d:#a0af54" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#92bfdb" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#664d01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#e47da8" aria-label="Plum" title="Plum" aria-pressed="false"></button>
     </div>
   </div>
 </footer>
@@ -1029,7 +1045,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.25 });
+    }, { rootMargin: '0px 0px -15% 0px' });
     targets.forEach(function (t) { io.observe(t); });
   })();
 
@@ -1055,7 +1071,7 @@
     var phone = b.querySelector('.phone');
     var none = b.querySelector('.none');
     var inputs = Array.prototype.slice.call(b.querySelectorAll('input'));
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function still() { return document.documentElement.getAttribute('data-motion') === 'reduce'; }
     function card(i) { return phone.querySelector('.w[data-w="' + i.getAttribute('data-w') + '"]'); }
     function show() {
       inputs.forEach(function (i) {
@@ -1067,10 +1083,23 @@
     }
     b.addEventListener('change', function (e) {
       show();
-      if (e.target.checked) phone.scrollTo({ top: card(e.target).offsetTop - 16, behavior: still ? 'auto' : 'smooth' });
+      if (e.target.checked) phone.scrollTo({ top: card(e.target).offsetTop - 16, behavior: still() ? 'auto' : 'smooth' });
     });
     inputs.forEach(function (i) { i.checked = i.defaultChecked; });
     show();
+
+    /* Arrow buttons: the same reordering without dragging */
+    phone.addEventListener('click', function (e) {
+      var btn = e.target.closest('.move button');
+      if (!btn || el) return;
+      el = btn.closest('.w');
+      var up = btn.getAttribute('data-d') === '-1', n = near(up ? 'previousElementSibling' : 'nextElementSibling');
+      if (n) swap(n, up ? el.nextSibling : el);
+      var on = Array.prototype.filter.call(phone.querySelectorAll('.w'), function (w) { return !w.hidden; });
+      phone.querySelector('[role="status"]').textContent = el.querySelector('h4').textContent + (n ? ' moved to ' : ' stays at ') + (on.indexOf(el) + 1) + ' of ' + on.length;
+      el.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+      el = null;
+    });
 
     /* Drag a widget to reorder. A mouse drags right away; touch needs a short hold so the phone can still scroll. */
     var el = null, live = false, grab = 0, startY = 0, y = 0, id = null, hold = 0;
@@ -1084,7 +1113,7 @@
     function swap(n, before) {
       var from = n.offsetTop;
       el.parentNode.insertBefore(n, before);
-      if (!still) n.animate([{ transform: 'translateY(' + (from - n.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'ease' });
+      if (!still()) n.animate([{ transform: 'translateY(' + (from - n.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'ease' });
     }
     function begin() {
       live = true;
@@ -1112,12 +1141,12 @@
         var t = el.style.transform;
         el.style.transform = '';
         el.classList.remove('drag');
-        if (!still) el.animate([{ transform: t }, { transform: 'none' }], { duration: 180, easing: 'ease' });
+        if (!still()) el.animate([{ transform: t }, { transform: 'none' }], { duration: 180, easing: 'ease' });
       }
       el = null; live = false; id = null;
     }
     phone.addEventListener('pointerdown', function (e) {
-      if (el || e.button) return;
+      if (el || e.button || e.target.closest('button')) return;
       el = e.target.closest('.w');
       if (!el) return;
       id = e.pointerId; startY = y = e.clientY;
@@ -1164,37 +1193,8 @@
   });
 </script>
 
-<script>
-  /* Accent dots. The M key switches light / dark, and the C key moves to the next accent */
-  (function () {
-    var root = document.documentElement;
-    var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
-    function current() { return root.getAttribute('data-accent') || 'rust'; }
-    function sync() {
-      dots.forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-accent') === current() ? 'true' : 'false'); });
-    }
-    sync();
-    dots.forEach(function (d) {
-      d.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var a = d.getAttribute('data-accent');
-        if (a === 'rust') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
-        try { localStorage.setItem('accent', a); } catch (err) {}
-        sync();
-      });
-    });
-    document.addEventListener('keydown', function (e) {
-      var k = (e.key || '').toLowerCase();
-      if ((k !== 'm' && k !== 'c') || e.metaKey || e.ctrlKey || e.altKey) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (k === 'm') { document.getElementById('mode').click(); return; }
-      if (e.repeat) return;
-      var i = dots.findIndex(function (d) { return d.getAttribute('data-accent') === current(); });
-      dots[(i + 1) % dots.length].click();
-    });
-  })();
-</script>
+
+<script src="../assets/a11y.js"></script>
 
 </body>
 </html>
