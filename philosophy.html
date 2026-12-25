@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-accent="oxblood">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,16 +7,16 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <meta name="description" content="Essays on how Will Draper thinks about products.">
 
-<!-- Set theme before paint to avoid a flash -->
+<!-- Default is light with the Oxblood accent; a saved choice wins. Set theme before paint to avoid a flash -->
 <script>
   (function () {
     var t = null;
     try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
+    if (t) document.documentElement.setAttribute('data-theme', t);
     var a = null;
     try { a = localStorage.getItem('accent'); } catch (e) {}
-    if (a && a !== 'rust') document.documentElement.setAttribute('data-accent', a);
+    if (a === 'rust') document.documentElement.removeAttribute('data-accent');
+    else if (a) document.documentElement.setAttribute('data-accent', a);
   })();
 </script>
 
