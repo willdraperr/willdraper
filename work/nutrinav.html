@@ -272,7 +272,6 @@
   }
   .a-grid > .toc  { grid-column: 1; grid-row: 1 / span 3; }
   .a-grid > .a-body { grid-column: 2; grid-row: 1 / span 3; }
-  .a-grid > .a-meta { grid-column: 3; grid-row: 1; }
 
   /* ---------- Side index ---------- */
   .toc { position: relative; }
@@ -310,20 +309,11 @@
   }
 
   /* ---------- Metadata ---------- */
-  .a-meta dl { border-top: 1px solid var(--ui); }
-  .a-meta dl > div {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--ui);
-    font-size: 15px;
-    line-height: 22px;
-  }
+  .meta-wrap { max-width: 1280px; margin: 0 auto 72px; padding-inline: var(--nav-margin); }
+  .a-meta dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; font-size: 16px; line-height: 24px; }
   .a-meta dt { font-weight: 500; }
-  .a-meta dd { color: var(--tx-2); }
-  .a-meta dd { grid-column: 2; }
-  .a-meta dd + dd { margin-top: 8px; }
+  .a-meta dd { display: inline; color: var(--tx-2); }
+  .a-meta dd + dd::before { content: ", "; }
 
   /* ---------- Reading column ---------- */
   .a-body { min-width: 0; }
@@ -416,7 +406,7 @@
     color: rgba(16,15,15,.55);
   }
   .banner { aspect-ratio: 2 / 1; }
-  .banner-wrap { max-width: 1280px; margin: 0 auto 64px; padding-inline: var(--nav-margin); }
+  .banner-wrap { max-width: 1280px; margin: 0 auto 40px; padding-inline: var(--nav-margin); }
 
   /* ---------- Figures ---------- */
   .fig { margin-top: 48px; }
@@ -654,8 +644,6 @@
 
   /* Figure: build your own dashboard. The phone keeps the app's own colours in dark mode. */
   .build { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding: 28px; align-items: start; }
-  .build .sets { display: flex; gap: 8px; margin-bottom: 24px; }
-  .build .pill[aria-pressed="true"] { background: var(--tx); border-color: var(--tx); color: var(--bg); }
   .build fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
   .build legend { padding: 0 0 6px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tx-2); }
   .build label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ui-2); font-size: 15px; line-height: 22px; cursor: pointer; }
@@ -663,13 +651,15 @@
   .build input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .2s; }
   .build input:checked { background: var(--accent); }
   .build input:checked::after { transform: translateX(16px); }
-  .phone { height: 600px; overflow-y: auto; border-radius: 28px; background: #fffcf0; color: #100f0f; box-shadow: 0 0 0 1px var(--ui-2); font-family: "Source Sans 3", var(--sans); font-weight: 400; scrollbar-width: none; }
+  .phone { position: relative; height: 600px; overflow-y: auto; border-radius: 28px; background: #fffcf0; color: #100f0f; box-shadow: 0 0 0 1px var(--ui-2); font-family: "Source Sans 3", var(--sans); font-weight: 400; scrollbar-width: none; }
   .phone::-webkit-scrollbar { display: none; }
   .phone .screen { padding: 28px 14px 20px; }
   .phone p { margin: 0 !important; font: inherit; }
   .phone .day { font-weight: 900; font-size: 21px; line-height: 28px; }
   .phone .none { padding: 48px 0; text-align: center; color: #6f6e69; font-size: 15px; }
   .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #6f6e69; }
+  .phone .w { background: #fffcf0; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .phone .w.drag { position: relative; z-index: 2; cursor: grabbing; box-shadow: 0 10px 28px rgba(16,15,15,.2); }
   .phone .w[hidden] { display: none; }
   .phone .w.new { animation: pop .35s ease; }
   @keyframes pop { from { opacity: 0; transform: scale(.96); } }
@@ -721,14 +711,7 @@
       grid-template-columns: minmax(0, var(--read));
       justify-content: center;
     }
-    .a-grid > .a-meta { grid-column: 1; grid-row: 1; margin-bottom: 40px; }
     .a-grid > .a-body { grid-column: 1; grid-row: 3; }
-    .a-meta dl { display: flex; flex-wrap: wrap; gap: 0 32px; border-top: 0; }
-    .a-meta dl > div { display: block; border-bottom: 0; padding: 0 0 12px; }
-    .a-meta dd { display: inline; }
-    .a-meta dd + dd::before { content: ", "; }
-    .a-meta dd + dd { margin-top: 0; }
-
     /* Index becomes a bar that sticks to the top and opens on tap */
     .a-grid > .toc {
       grid-column: 1;
@@ -769,6 +752,8 @@
     :root { --nav-margin: 24px; --nav-h: 88px; }
     .nav-links { gap: 20px; }
     .a-head { padding: 40px 24px 56px; }
+    .meta-wrap { margin-bottom: 48px; }
+    .a-meta dl { justify-content: flex-start; gap: 16px 32px; }
     .prose > p, .prose li { font-size: 18px; }
     .lede p { font-size: 19px; }
     .fig figcaption { grid-template-columns: 1fr; gap: 4px; }
@@ -825,6 +810,17 @@
     </figure>
   </div>
 
+  <div class="meta-wrap">
+    <aside class="a-meta" aria-label="Project details">
+      <dl>
+        <div><dt>Timeline</dt><dd>Sept 2025 to present</dd></div>
+        <div><dt>Role</dt><dd>Product Manager</dd></div>
+        <div><dt>Team</dt><dd>2 designers</dd><dd>4 developers</dd><dd>2 product managers</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd><dd>Linear</dd></div>
+      </dl>
+    </aside>
+  </div>
+
   <div class="a-grid">
 
     <!-- Side index: filled in by the script from each section's data-title -->
@@ -838,14 +834,6 @@
       </div>
     </nav>
 
-    <aside class="a-meta" aria-label="Project details">
-      <dl>
-        <div><dt>Timeline</dt><dd>Sept 2025 to present</dd></div>
-        <div><dt>Role</dt><dd>Product Manager</dd></div>
-        <div><dt>Status</dt><dd>First version on the App Store, redesign in progress</dd></div>
-      </dl>
-    </aside>
-
     <article class="a-body">
 
       <div class="prose lede">
@@ -856,7 +844,7 @@
       <!-- 01 Context -->
       <section id="context" data-title="Context" class="prose">
         <h2>Context</h2>
-        <p>NutriNav helps students track the calories and macronutrients (protein, carbohydrates and fat) in their dining hall meals. It was a website only product when I joined as product manager with a vision to move to mobile only. During a meal, the device within reach is a phone, and a macronutrient tracker is most useful when a student can open it while eating in the dining hall. Accordingly, the team put its full effort into the mobile app.</p>
+        <p>NutriNav is a mobile app that helps University of Michigan students track what they eat in the dining halls. Students choose a dining hall and a meal, add the foods on their plate, and NutriNav totals the calories and macronutrients (protein, carbohydrates and fat) for the day. Accordingly, students can follow their nutrition goals without looking up each item or doing the math in their heads.</p>
         <blockquote class="pull">How might NutriNav support students who each track their food differently?</blockquote>
       </section>
 
@@ -874,11 +862,11 @@
 <div class="bar big"><i style="flex:3;background:var(--accent)">3</i><i style="flex:1;background:var(--half);color:var(--tx)">1</i><i style="flex:2;background:var(--tx-2)">2</i></div>
 <div class="lab"><span style="flex:3">Only in their heads</span><span style="flex:1">Head and app</span><span style="flex:2">Only in an app</span></div>
 </div>
-<hr><p class="k">What students paid attention to, from 9 interviews</p><dl><div class="r"><dt>Protein</dt><dd>“I prioritize protein because it’s one thing I can sort of follow.”</dd></div><div class="r"><dt>Calories</dt><dd>“I really just look at calories and sometimes protein if I’m stricter on that.”</dd></div><div class="r"><dt>Calories and protein</dt><dd>“It’s calories and it’s protein for me.”</dd></div><div class="r"><dt>Greens</dt><dd>“My nutrition goal is to eat at least a little bit of [like] greens every day.”</dd></div></dl>
+<hr><p class="k">What students paid attention to, from 9 interviews</p><dl><div class="r"><dt>Protein</dt><dd>“I prioritize protein because it’s one thing I can [sort of] follow.”</dd></div><div class="r"><dt>Calories</dt><dd>“I really just look at calories and sometimes protein if I’m stricter on that.”</dd></div><div class="r"><dt>Calories and protein</dt><dd>“It’s calories and it’s protein for me.”</dd></div><div class="r"><dt>Greens</dt><dd>“My nutrition goal is to eat at least a little bit of [like] greens every day.”</dd></div></dl>
           </div>
           <figcaption><span class="fig-no">Figure 1</span><span>Survey and interviews with University of Michigan students, fall 2025.</span></figcaption>
         </figure>
-        <p>The interviews gave the team clarity on how students think about tracking, as each student paid attention to something different. One followed protein “because it’s one thing I can sort of follow,” while another said, “I really just look at calories.” A third had a goal without a number, which was to eat “a little bit of [like] greens every day.” A single layout could not put the most important information first for all three of these students.</p>
+        <p>The interviews gave the team clarity on how students think about tracking, as each student paid attention to something different. One followed protein “because it’s one thing I can [sort of] follow,” while another said, “I really just look at calories.” A third had a goal without a number, which was to eat “a little bit of [like] greens every day.” A single layout could not put the most important information first for all three of these students.</p>
         <p>Tracking also had to stay quick, as one student had stopped “just cause it’s time consuming.” Consequently, adding every feature to one screen would not have worked either, as students would have to look past information they do not use to find what they need.</p>
         <p>Using these interviews, the team decided to allow as much customization on the dashboard as possible. Users can then build a dashboard that supports how they want to track and shows what is important to them.</p>
       </section>
@@ -892,12 +880,8 @@
         <figure class="fig reveal">
           <div class="stage build">
             <div class="switches">
-              <div class="sets" role="group" aria-label="Compare dashboards">
-                <button class="pill" type="button" data-set="before" aria-pressed="true">Before</button>
-                <button class="pill" type="button" data-set="after" aria-pressed="false">After</button>
-              </div>
               <fieldset><legend>Original</legend><label><span>Calories</span><input type="checkbox" role="switch" data-w="calories" checked></label><label><span>Macros</span><input type="checkbox" role="switch" data-w="macros" checked></label><label><span>Micronutrients</span><input type="checkbox" role="switch" data-w="micros" checked></label></fieldset>
-              <fieldset data-new><legend>New, in progress</legend><label><span>Trends</span><input type="checkbox" role="switch" data-w="trends"></label><label><span>Monthly calendar</span><input type="checkbox" role="switch" data-w="calendar"></label><label><span>Top Picks</span><input type="checkbox" role="switch" data-w="picks"></label><label><span>Favorites</span><input type="checkbox" role="switch" data-w="favorites"></label></fieldset>
+              <fieldset><legend>New widgets</legend><label><span>Trends</span><input type="checkbox" role="switch" data-w="trends"></label><label><span>Monthly calendar</span><input type="checkbox" role="switch" data-w="calendar"></label><label><span>Top Picks</span><input type="checkbox" role="switch" data-w="picks"></label><label><span>Favorites</span><input type="checkbox" role="switch" data-w="favorites"></label></fieldset>
             </div>
             <div class="phone" tabindex="0" role="region" aria-label="Dashboard preview">
               <div class="screen">
@@ -913,7 +897,7 @@
               </div>
             </div>
           </div>
-          <figcaption><span class="fig-no">Figure 2</span><span>Compare before and after, or turn widgets on and off to build a dashboard. Recreated from the Figma designs with sample data.</span></figcaption>
+          <figcaption><span class="fig-no">Figure 2</span><span>This is what widgetizing looks like. Turn widgets on and off to build a dashboard. Shown with sample data.</span></figcaption>
         </figure>
       </section>
 
@@ -1052,37 +1036,84 @@
     var phone = b.querySelector('.phone');
     var none = b.querySelector('.none');
     var inputs = Array.prototype.slice.call(b.querySelectorAll('input'));
-    var sets = b.querySelectorAll('[data-set]');
-    var isNew = function (i) { return !!i.closest('[data-new]'); };
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function card(i) { return phone.querySelector('.w[data-w="' + i.getAttribute('data-w') + '"]'); }
     function show() {
       inputs.forEach(function (i) {
-        var w = phone.querySelector('.w[data-w="' + i.getAttribute('data-w') + '"]');
+        var w = card(i);
         w.classList.toggle('new', w.hidden && i.checked);
         w.hidden = !i.checked;
       });
       none.hidden = inputs.some(function (i) { return i.checked; });
-      var after = inputs.every(function (i) { return i.checked; });
-      var before = inputs.every(function (i) { return i.checked !== isNew(i); });
-      sets.forEach(function (s) { s.setAttribute('aria-pressed', (s.getAttribute('data-set') === 'after' ? after : before) ? 'true' : 'false'); });
-    }
-    function scroll(top) {
-      phone.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     b.addEventListener('change', function (e) {
       show();
-      if (e.target.checked) scroll(phone.querySelector('.w[data-w="' + e.target.getAttribute('data-w') + '"]').offsetTop - phone.offsetTop - 16);
-    });
-    sets.forEach(function (s) {
-      s.addEventListener('click', function () {
-        var after = s.getAttribute('data-set') === 'after';
-        inputs.forEach(function (i) { i.checked = after || !isNew(i); });
-        show();
-        /* After: glide past the originals to the first new widget, so the change is visible */
-        scroll(after ? phone.querySelector('.w[data-w="' + b.querySelector('[data-new] input').getAttribute('data-w') + '"]').offsetTop - phone.offsetTop - 60 : 0);
-      });
+      if (e.target.checked) phone.scrollTo({ top: card(e.target).offsetTop - 16, behavior: still ? 'auto' : 'smooth' });
     });
     inputs.forEach(function (i) { i.checked = i.defaultChecked; });
     show();
+
+    /* Drag a widget to reorder. A mouse drags right away; touch needs a short hold so the phone can still scroll. */
+    var el = null, live = false, grab = 0, startY = 0, y = 0, id = null, hold = 0;
+    function contentY() { return y - phone.getBoundingClientRect().top + phone.scrollTop; }
+    function near(dir) {
+      var n = el[dir];
+      while (n && (n.hidden || !n.classList.contains('w'))) n = n[dir];
+      return n;
+    }
+    /* Move the neighbour, not the dragged card, so the drag is never interrupted */
+    function swap(n, before) {
+      var from = n.offsetTop;
+      el.parentNode.insertBefore(n, before);
+      if (!still) n.animate([{ transform: 'translateY(' + (from - n.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'ease' });
+    }
+    function begin() {
+      live = true;
+      grab = contentY() - el.offsetTop;
+      el.classList.remove('new');
+      el.classList.add('drag');
+      try { phone.setPointerCapture(id); } catch (err) {}
+      requestAnimationFrame(frame);
+    }
+    function frame() {
+      if (!live) return;
+      var box = phone.getBoundingClientRect(), edge = 56;
+      if (y < box.top + edge) phone.scrollTop -= 7;
+      else if (y > box.bottom - edge) phone.scrollTop += 7;
+      var max = phone.querySelector('.screen').offsetHeight - el.offsetHeight;
+      var top = Math.max(0, Math.min(max, contentY() - grab)), n;
+      while ((n = near('nextElementSibling')) && top + el.offsetHeight > n.offsetTop + n.offsetHeight / 2) swap(n, el);
+      while ((n = near('previousElementSibling')) && top < n.offsetTop + n.offsetHeight / 2) swap(n, el.nextSibling);
+      el.style.transform = 'translateY(' + (top - el.offsetTop) + 'px)';
+      requestAnimationFrame(frame);
+    }
+    function end() {
+      clearTimeout(hold);
+      if (live) {
+        var t = el.style.transform;
+        el.style.transform = '';
+        el.classList.remove('drag');
+        if (!still) el.animate([{ transform: t }, { transform: 'none' }], { duration: 180, easing: 'ease' });
+      }
+      el = null; live = false; id = null;
+    }
+    phone.addEventListener('pointerdown', function (e) {
+      if (el || e.button) return;
+      el = e.target.closest('.w');
+      if (!el) return;
+      id = e.pointerId; startY = y = e.clientY;
+      if (e.pointerType !== 'mouse') hold = setTimeout(begin, 260);
+    });
+    phone.addEventListener('pointermove', function (e) {
+      if (!el || e.pointerId !== id) return;
+      y = e.clientY;
+      if (live || Math.abs(y - startY) < 5) return;
+      if (e.pointerType === 'mouse') begin(); else end();
+    });
+    window.addEventListener('pointerup', function (e) { if (e.pointerId === id) end(); });
+    window.addEventListener('pointercancel', function (e) { if (e.pointerId === id) end(); });
+    phone.addEventListener('touchmove', function (e) { if (live) e.preventDefault(); }, { passive: false });
+    phone.addEventListener('contextmenu', function (e) { if (live) e.preventDefault(); });
   });
 
   /* Stepper */
