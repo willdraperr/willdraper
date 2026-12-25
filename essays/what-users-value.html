@@ -31,6 +31,7 @@
     --bg: #fffcf0;
     --tx: #100f0f;
     --tx-2: #6f6e69;
+    --tx-soft: #403e3c; /* Flexoki base-800 */
     --ui: #e6e4d9;
     --accent: #bc5215;
 
@@ -56,6 +57,7 @@
     --bg: #100f0f;
     --tx: #cecdc3;
     --tx-2: #878580;
+    --tx-soft: #b7b5ac; /* Flexoki base-300 */
     --ui: #282726;
     --accent: #da702c;
 
@@ -233,10 +235,10 @@
   /* ---------- Essay ---------- */
   .essay { max-width: calc(42rem + 48px); margin: 0 auto; padding: 72px 24px 160px; }
   .essay header { text-align: center; margin-bottom: 72px; }
-  .essay .kicker { font-size: 17px; line-height: 24px; font-weight: 500; color: color-mix(in srgb, var(--tx) 82%, var(--bg)); }
+  .essay .kicker { font-size: 17px; line-height: 24px; font-weight: 500; color: var(--tx-soft); }
   .essay .kicker a:hover { color: var(--tx); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
   .essay h1 { margin-top: 16px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
-  .essay .date { display: block; margin-top: 20px; font-family: var(--mono); font-weight: 400; font-size: 14px; line-height: 20px; color: color-mix(in srgb, var(--tx) 82%, var(--bg)); }
+  .essay .date { display: block; margin-top: 20px; font-family: var(--mono); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--tx-soft); }
   .essay-body p { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.65; }
   .essay-body p + p { margin-top: 22px; }
   .essay-body a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
