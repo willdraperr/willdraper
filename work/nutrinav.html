@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NutriNav | Will Draper</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
 <meta name="description" content="NutriNav case study: adopting widgetization so students can build their own dashboard.">
 
 <!-- Set theme before paint to avoid a flash -->
@@ -406,6 +407,16 @@
     color: rgba(16,15,15,.55);
   }
   .banner { aspect-ratio: 2 / 1; }
+  .banner img { object-position: 50% 62%; }
+  .art-note {
+    max-width: 46rem;
+    margin: 14px 0 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--tx-2);
+    text-wrap: pretty;
+  }
   .banner-wrap { max-width: 1280px; margin: 0 auto 40px; padding-inline: var(--nav-margin); }
 
   /* ---------- Figures ---------- */
@@ -805,9 +816,10 @@
   <!-- Banner art. Same image as the homepage card, cropped wide here. -->
   <div class="banner-wrap">
     <figure class="art banner reveal" style="--slot:#b9c4b6">
-      <img src="../assets/art/nutrinav.jpg" alt="" onerror="this.remove()">
+      <img src="../assets/art/nutrinav.jpg" alt="Painting of a market stand seen from above, with oranges, pears, tomatoes, figs and berries set out in white paper" onerror="this.remove()">
       <span class="slot-label">assets/art/nutrinav.jpg</span>
     </figure>
+    <p class="art-note">Gustave Caillebotte, <em>Fruit Displayed on a Stand</em>, about 1881–82. Like the dining hall, the market stand is full of choices, and NutriNav helps students prioritize their health as they make them.</p>
   </div>
 
   <div class="meta-wrap">
@@ -918,10 +930,10 @@
   </div>
 </main>
 
-<!-- Footer. Replace the email below with your address. -->
+<!-- Footer -->
 <footer class="foot">
   <div class="foot-inner">
-    <a href="mailto:you@example.com">you@example.com</a>
+    <a href="mailto:willdraper4@gmail.com">willdraper4@gmail.com</a>
     <div class="accents" role="group" aria-label="Accent colour">
         <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
         <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
