@@ -7,13 +7,12 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <meta name="description" content="About Will Draper.">
 
-<!-- Set theme before paint to avoid a flash -->
+<!-- Default is light; a saved choice wins. Set theme before paint to avoid a flash -->
 <script>
   (function () {
     var t = null;
     try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
+    if (t) document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
 
@@ -29,7 +28,7 @@
     --tx: #100f0f;
     --tx-2: #6f6e69;
     --ui: #e6e4d9;
-    --accent: #bc5215;
+    --accent: #9b1c31;
 
     --c-magenta: #a02f6f;
     --c-yellow: #ad8301;
@@ -49,7 +48,7 @@
     --tx: #cecdc3;
     --tx-2: #878580;
     --ui: #282726;
-    --accent: #da702c;
+    --accent: #d0475d;
 
     --c-magenta: #ce5d97;
     --c-yellow: #d0a215;
