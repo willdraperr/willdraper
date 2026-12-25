@@ -1,5 +1,5 @@
-/* Shared by every page: accent dots, the motion toggle, and the keyboard shortcuts.
-   M switches light / dark, C moves to the next accent, R turns motion on or off.
+/* Shared by every page: accent dots, the reduced motion toggle, and the keyboard shortcuts.
+   M switches light / dark, C moves to the next accent, R turns reduced motion on or off.
    The footer switch turns all three keys off, for people whose software types letters for them. */
 (function () {
   var root = document.documentElement;
@@ -54,16 +54,16 @@
     });
   });
 
-  /* Motion, reduced by default. Figures with their own timers listen for "motionchange". */
+  /* Reduced motion, off by default. Figures with their own timers listen for "motionchange". */
   function reduced() { return root.getAttribute('data-motion') === 'reduce'; }
   if (motion) {
-    motion.setAttribute('aria-checked', String(!reduced()));
+    motion.setAttribute('aria-checked', String(reduced()));
     motion.addEventListener('click', function () {
       var next = reduced() ? 'full' : 'reduce';
       root.setAttribute('data-motion', next);
       save('motion', next);
-      motion.setAttribute('aria-checked', String(next === 'full'));
-      showToast('Motion turned ' + (next === 'full' ? 'on' : 'off'));
+      motion.setAttribute('aria-checked', String(next === 'reduce'));
+      showToast('Reduced motion turned ' + (next === 'reduce' ? 'on' : 'off'));
       document.dispatchEvent(new Event('motionchange'));
     });
   }
