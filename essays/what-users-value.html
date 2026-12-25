@@ -549,7 +549,7 @@
 
 
 <script>
-  /* Accent dots, and the M key switches light / dark */
+  /* Accent dots. The M key switches light / dark, and the C key moves to the next accent */
   (function () {
     var root = document.documentElement;
     var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
@@ -568,10 +568,14 @@
       });
     });
     document.addEventListener('keydown', function (e) {
-      if ((e.key !== 'm' && e.key !== 'M') || e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = (e.key || '').toLowerCase();
+      if ((k !== 'm' && k !== 'c') || e.metaKey || e.ctrlKey || e.altKey) return;
       var t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      document.getElementById('mode').click();
+      if (k === 'm') { document.getElementById('mode').click(); return; }
+      if (e.repeat) return;
+      var i = dots.findIndex(function (d) { return d.getAttribute('data-accent') === current(); });
+      dots[(i + 1) % dots.length].click();
     });
   })();
 </script>
