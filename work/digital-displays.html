@@ -17,6 +17,9 @@
     try { a = localStorage.getItem('accent'); } catch (e) {}
     if (a === 'rust') document.documentElement.removeAttribute('data-accent');
     else if (a) document.documentElement.setAttribute('data-accent', a);
+    var m = null;
+    try { m = localStorage.getItem('motion'); } catch (e) {}
+    document.documentElement.setAttribute('data-motion', m === 'full' ? 'full' : 'reduce'); // reduced until someone turns motion on
   })();
 </script>
 
@@ -32,14 +35,14 @@
     --bg-2: #f2f0e5;
     --tx: #100f0f;
     --tx-2: #6f6e69;
-    --tx-3: #9f9d96;
+    --tx-3: #6f6e69;
     --ui: #e6e4d9;
     --ui-2: #dad8ce;
     --accent: #bc5215;
 
     --c-magenta: #a02f6f;
-    --c-yellow: #ad8301;
-    --c-green: #66800b;
+    --c-yellow: #8e6b01;
+    --c-green: #536907;
     --c-red: #af3029;
     --c-blue: #205ea6;
 
@@ -62,7 +65,7 @@
     --bg-2: #1c1b1a;
     --tx: #cecdc3;
     --tx-2: #878580;
-    --tx-3: #575653;
+    --tx-3: #878580;
     --ui: #282726;
     --ui-2: #343331;
     --accent: #da702c;
@@ -70,7 +73,7 @@
     --c-magenta: #ce5d97;
     --c-yellow: #d0a215;
     --c-green: #879a39;
-    --c-red: #d14d41;
+    --c-red: #e8705f;
     --c-blue: #4385be;
     --on-accent: #100f0f;
     color-scheme: dark;
@@ -79,9 +82,7 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   html { scroll-padding-top: 32px; }
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
+  :root[data-motion="full"] { scroll-behavior: smooth; }
 
   body {
     margin: 0;
@@ -100,8 +101,9 @@
   /* Highlighted text: solid accent, one text colour for links, gray and coloured text */
   ::selection { background: var(--accent); color: var(--on-accent); }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
   /* ---------- Nav (same as homepage) ---------- */
@@ -154,16 +156,16 @@
   .pill[aria-current="page"], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--ui); }
 
   /* ---------- Accent colours (picker next to the theme switch) ---------- */
-  :root[data-accent="oxblood"] { --accent: #9b1c31; }
-  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #d0475d; }
-  :root[data-accent="forest"] { --accent: #2e6b3c; }
-  :root[data-theme="dark"][data-accent="forest"] { --accent: #5ea86d; }
-  :root[data-accent="ink"] { --accent: #1d4f91; }
-  :root[data-theme="dark"][data-accent="ink"] { --accent: #5a91dc; }
-  :root[data-accent="ochre"] { --accent: #b5790a; --on-accent: #100f0f; }
-  :root[data-theme="dark"][data-accent="ochre"] { --accent: #e3aa2e; }
-  :root[data-accent="plum"] { --accent: #76306f; }
-  :root[data-theme="dark"][data-accent="plum"] { --accent: #b86cb1; }
+  :root[data-accent="oxblood"] { --accent: #942822; }
+  :root[data-theme="dark"][data-accent="oxblood"] { --accent: #e8705f; }
+  :root[data-accent="forest"] { --accent: #536907; }
+  :root[data-theme="dark"][data-accent="forest"] { --accent: #879a39; }
+  :root[data-accent="ink"] { --accent: #1a4f8c; }
+  :root[data-theme="dark"][data-accent="ink"] { --accent: #66a0c8; }
+  :root[data-accent="ochre"] { --accent: #8e6b01; }
+  :root[data-theme="dark"][data-accent="ochre"] { --accent: #dfb431; }
+  :root[data-accent="plum"] { --accent: #87285e; }
+  :root[data-theme="dark"][data-accent="plum"] { --accent: #ce5d97; }
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
     max-width: calc(var(--page) + var(--nav-margin) * 2);
@@ -456,7 +458,7 @@
     background: var(--ui);
     background-image: var(--noise);
     background-blend-mode: soft-light;
-    color: var(--tx-2);
+    color: var(--tx);
     font-family: var(--mono);
     font-size: 13px;
     text-align: center;
@@ -465,9 +467,8 @@
   .ph img { width: 100%; height: 100%; object-fit: cover; }
 
   /* Figures rise in as you reach them */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  .reveal { transition: opacity .7s ease, transform .7s ease; }
+  :root[data-motion="full"] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
 
   /* Figure: hover labels */
   .hotspots .ph { aspect-ratio: 16 / 10; }
@@ -481,7 +482,7 @@
     border: 0;
     border-radius: 50%;
     background: var(--accent);
-    color: #fffcf0;
+    color: var(--on-accent);
     font-family: var(--mono);
     font-size: 12px;
     cursor: pointer;
@@ -555,7 +556,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--accent);
-    color: #fffcf0;
+    color: var(--on-accent);
     font-size: 18px;
   }
   .compare input {
@@ -634,7 +635,7 @@
   .chart .legend i.b { background: var(--tx-3); }
 
   /* Figure: research */
-  .research { --dot: var(--ui-2); --half: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+  .research { --dot: var(--ui-2); --half: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
   .research .k { font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 18px; color: var(--tx-2); text-transform: uppercase; letter-spacing: .04em; }
   .research .say { margin-top: 10px; font-weight: 600; font-size: 22px; line-height: 30px; }
   .research .zoom { margin-top: 22px; }
@@ -842,29 +843,39 @@
   .a-head h1 { text-wrap: balance; }
   .banner img { object-position: 50% 50%; }
 </style>
+<link rel="stylesheet" href="../assets/a11y.css">
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="nav-inner">
     <a class="logo" href="../index.html">Will Draper</a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Main">
-        <a class="pill" href="../index.html">Work</a>
+        <a class="pill" href="../index.html" aria-current="true">Work</a>
         <a class="pill" href="../playground.html">Playground</a>
         <a class="pill" href="../philosophy.html">Philosophy</a>
       </nav>
-      <button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-        <span class="mode-knob"></span>
-        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
-        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
-      </button>
+      <div class="toggles">
+        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Motion (R)" aria-keyshortcuts="R">
+          <span class="motion-knob" aria-hidden="true">R</span>
+          <svg class="motion-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11" cy="8" r="3.4"/><path class="waves" d="M1.2 5q1.2-1 2.4 0t2.4 0M.6 8q1.2-1 2.4 0t2.4 0M1.2 11q1.2-1 2.4 0t2.4 0"/></svg>
+          <span class="toggle-label" aria-hidden="true">Motion</span>
+        </button>
+        <button class="mode toggle" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode (M)">
+          <span class="mode-knob" aria-hidden="true">M</span>
+          <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+          <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span class="toggle-label" aria-hidden="true">Dark mode</span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <header class="a-head">
     <p class="project">Teamworks</p>
     <h1>Enabling strength coaches to cast workouts to weight room TVs</h1>
@@ -874,7 +885,7 @@
   <div class="banner-wrap">
     <figure class="art banner reveal" style="--slot:#b9b4c4">
       <img src="../assets/art/digital-displays.jpg" alt="Painting of a long rehearsal studio with ballet dancers in pale blue tutus, some resting on chairs in front and others practicing along the far wall" onerror="this.remove()">
-      <span class="slot-label">assets/art/digital-displays.jpg</span>
+      <span class="slot-label" aria-hidden="true">assets/art/digital-displays.jpg</span>
     </figure>
     <p class="art-note">Edgar Degas, <em>The Dance Lesson</em>, about 1879. Like the weight room, the dance studio is a place to train together, as the hard work is done in preparation for the performance.</p>
   </div>
@@ -978,13 +989,16 @@
 <footer class="foot">
   <div class="foot-inner">
     <a href="mailto:willdraper4@gmail.com">willdraper4@gmail.com</a>
+    <button class="switch" id="shortcuts" type="button" role="switch" aria-checked="true" title="M: light or dark. C: next accent. R: motion on or off.">
+      <span>Keyboard shortcuts</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
+    </button>
     <div class="accents" role="group" aria-label="Accent colour">
         <button class="dot" type="button" data-accent="rust" style="--sw:#bc5215; --sw-d:#da702c" aria-label="Rust" title="Rust" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="oxblood" style="--sw:#9b1c31; --sw-d:#d0475d" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="forest" style="--sw:#2e6b3c; --sw-d:#5ea86d" aria-label="Forest" title="Forest" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ink" style="--sw:#1d4f91; --sw-d:#5a91dc" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="ochre" style="--sw:#b5790a; --sw-d:#e3aa2e" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
-        <button class="dot" type="button" data-accent="plum" style="--sw:#76306f; --sw-d:#b86cb1" aria-label="Plum" title="Plum" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="oxblood" style="--sw:#942822; --sw-d:#e8705f" aria-label="Oxblood" title="Oxblood" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="forest" style="--sw:#536907; --sw-d:#879a39" aria-label="Forest" title="Forest" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ink" style="--sw:#1a4f8c; --sw-d:#66a0c8" aria-label="Ink blue" title="Ink blue" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="ochre" style="--sw:#8e6b01; --sw-d:#dfb431" aria-label="Ochre" title="Ochre" aria-pressed="false"></button>
+        <button class="dot" type="button" data-accent="plum" style="--sw:#87285e; --sw-d:#ce5d97" aria-label="Plum" title="Plum" aria-pressed="false"></button>
     </div>
   </div>
 </footer>
@@ -1068,7 +1082,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.25 });
+    }, { rootMargin: '0px 0px -15% 0px' });
     targets.forEach(function (t) { io.observe(t); });
   })();
 
@@ -1076,7 +1090,7 @@
   (function () {
     var fig = document.getElementById('tvfig'); if (!fig) return;
     var board = fig.querySelector('.board'), say = fig.querySelector('.say'), pages = fig.querySelector('.pages');
-    var mode = 'fit', page = 0, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mode = 'fit', page = 0, timer = null, auto = true;
     var LINES = [[92, 70, 84], [80, 95, 66], [88, 74, 90]], LONG = 'Strength', LONG_LINES = [90, 72, 84, 66, 92, 76, 86, 70];
     var FIXED = 3; // text size, as % of screen width
     function lines(s, i) { return s === LONG ? LONG_LINES : LINES[i % 3]; }
@@ -1098,12 +1112,18 @@
       board.innerHTML = (mode === 'page' ? on.slice(page * 6, page * 6 + 6) : on).map(function (s, i) {
         return '<div><b>' + s + '</b>' + lines(s, i).map(function (w) { return '<i style="width:' + w + '%"></i>'; }).join('') + '</div>';
       }).join('');
-      say.textContent = !n ? 'Pick a section to start.' : !paged ? (n > 1 && on.indexOf(LONG) > -1 ? LONG + ' is the longest section, so it sets the text size for the whole screen.' : 'The text resizes to fill the screen.') :
+      var msg = !n ? 'Pick a section to start.' : !paged ? (n > 1 && on.indexOf(LONG) > -1 ? LONG + ' is the longest section, so it sets the text size for the whole screen.' : 'The text resizes to fill the screen.') :
         count > 1 ? 'The text stays one size, and extra sections paginate to a second screen.' : 'The text stays one size.';
+      if (say.textContent !== msg) say.textContent = msg; // only announce when it changes
       pages.innerHTML = count > 1 ? [0, 1].map(function (p) { return '<button type="button" data-p="' + p + '" aria-pressed="' + (p === page) + '">Screen ' + (p + 1) + '</button>'; }).join('') : '';
       clearTimeout(timer);
-      if (count > 1 && auto) timer = setTimeout(function () { page++; draw(); }, 5000);
+      if (count > 1 && auto && document.documentElement.getAttribute('data-motion') !== 'reduce') timer = setTimeout(function next() {
+        // Wait while someone is on the Screen buttons, so they do not lose their place
+        if (pages.contains(document.activeElement)) { timer = setTimeout(next, 5000); return; }
+        page++; draw();
+      }, 5000);
     }
+    document.addEventListener('motionchange', draw);
     fig.addEventListener('change', function () { page = 0; draw(); });
     fig.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -1114,37 +1134,8 @@
   })();
 </script>
 
-<script>
-  /* Accent dots. The M key switches light / dark, and the C key moves to the next accent */
-  (function () {
-    var root = document.documentElement;
-    var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
-    function current() { return root.getAttribute('data-accent') || 'rust'; }
-    function sync() {
-      dots.forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-accent') === current() ? 'true' : 'false'); });
-    }
-    sync();
-    dots.forEach(function (d) {
-      d.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var a = d.getAttribute('data-accent');
-        if (a === 'rust') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
-        try { localStorage.setItem('accent', a); } catch (err) {}
-        sync();
-      });
-    });
-    document.addEventListener('keydown', function (e) {
-      var k = (e.key || '').toLowerCase();
-      if ((k !== 'm' && k !== 'c') || e.metaKey || e.ctrlKey || e.altKey) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (k === 'm') { document.getElementById('mode').click(); return; }
-      if (e.repeat) return;
-      var i = dots.findIndex(function (d) { return d.getAttribute('data-accent') === current(); });
-      dots[(i + 1) % dots.length].click();
-    });
-  })();
-</script>
+
+<script src="../assets/a11y.js"></script>
 
 </body>
 </html>

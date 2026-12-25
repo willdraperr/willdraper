@@ -1,0 +1,216 @@
+/* Accessibility layer shared by every page. Load it after the page's own <style>.
+   Colours are all Flexoki; contrast targets are WCAG AA (4.5:1 text, 3:1 controls). */
+
+/* ---------- Secondary text on tinted figure panels needs one step more contrast ---------- */
+.stage { --tx-2: #575653; --tx-3: #575653; }                             /* base-700 */
+:root[data-theme="dark"] .stage { --tx-2: #9f9d96; --tx-3: #9f9d96; }    /* base-400 */
+
+/* ---------- Skip link ---------- */
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--tx);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 24px;
+  transform: translateY(-80px);
+}
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+
+/* ---------- Nav toggles: motion and theme. The knob carries its shortcut key ---------- */
+.toggles { display: flex; align-items: center; gap: 10px; }
+.toggle {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui);
+  color: var(--tx-2);
+  cursor: pointer;
+}
+.toggle::after { content: ""; position: absolute; inset: -9px 0; }
+.mode-knob, .motion-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  transition: transform .2s ease;
+}
+:root[data-theme="dark"] .mode-knob, :root[data-motion="full"] .motion-knob { transform: translateX(26px); }
+:root[data-shortcuts="off"] :is(.mode-knob, .motion-knob) { font-size: 0; }
+.mode-icon { top: 5px; }
+.mode-icon.moon { right: 6px; }
+.mode-icon.sun { left: 6px; }
+/* A ball with waves trailing it while things move, and just the ball when they do not */
+.motion-icon {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+:root[data-motion="full"] .motion-icon { right: auto; left: 6px; }
+:root[data-motion="reduce"] .motion-icon circle { cx: 8px; r: 4.6px; }
+:root[data-motion="reduce"] .motion-icon .waves { display: none; }
+
+/* Hover label, also on keyboard focus. Escape hides it. */
+.toggle-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--tx);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.toggle:hover .toggle-label, .toggle:focus-visible .toggle-label { visibility: visible; opacity: 1; }
+.toggle.shut .toggle-label { visibility: hidden; }
+
+/* Toast: motion only, because changing it shows nothing on the page right away */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: var(--radius, 8px);
+  background: var(--tx);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.on { opacity: 1; transform: none; }
+
+/* ---------- Labelled switch: Keyboard shortcuts (footer) ---------- */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switch:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--ui);
+}
+.knob {
+  position: absolute;
+  top: 1.5px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tx-2);
+  transition: transform .2s ease, background-color .2s;
+}
+.switch[aria-checked="true"] .knob { transform: translateX(20px); background: var(--accent); }
+.foot .switch { margin-left: auto; color: var(--tx-2); }
+
+/* Edges of controls, and which one is selected, reach 3:1 */
+.track, .toggle { box-shadow: 0 0 0 1px var(--tx-2); }
+.pill[aria-current], .pill[aria-pressed="true"] { background: var(--ui); border-color: var(--tx-2); }
+.seg button[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--tx-2); }
+.chips span, .pages button { border-color: var(--tx-2); }
+.pages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+/* ---------- Bigger targets without changing how things look ---------- */
+.logo, .pill { position: relative; }
+.logo::after { content: ""; position: absolute; inset: -6px 0; }
+.pill::after { content: ""; position: absolute; inset: -6px 0; }
+.accents { gap: 18px; }
+.dot { opacity: 1; }
+.dot::after { inset: -17px -9px; }
+.foot a { display: inline-block; padding-block: 11px; }
+.seg button { min-height: 44px; }
+.pages button { position: relative; }
+.pages button::after { content: ""; position: absolute; inset: -8px 0; }
+.chips { row-gap: 12px; }
+.chips span { min-height: 44px; padding-block: 11px; }
+.build label { min-height: 44px; }
+
+/* The sticky index must not cover what has focus */
+@media (max-width: 1180px) { html { scroll-padding-top: 80px; } }
+
+/* ---------- Reduced motion. data-motion is set in each page's <head>:
+              the saved choice, or reduced if there is none ---------- */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after { transition: none !important; animation: none !important; }
+:root[data-motion="reduce"] .card:hover .art img,
+:root[data-motion="reduce"] .obj .thing,
+:root[data-motion="reduce"] .dot:hover { transform: none; }
+:root:not([data-motion="full"]) .chart .draw { stroke-dashoffset: 0; }
+:root:not([data-motion="full"]) .chart :is(.end, .end-label) { opacity: 1; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+/* Windows high contrast drops background colours, so draw the parts that rely on them */
+@media (forced-colors: active) {
+  .knob, .mode-knob, .motion-knob, .dot, .skip { forced-color-adjust: none; }
+  .track, .toggle { outline: 1px solid ButtonText; }
+  .toggle:focus-visible { outline: 3px solid Highlight; }
+  .toast, .toggle-label { border: 1px solid; }
+  .knob, .mode-knob, .motion-knob { background: ButtonText; color: ButtonFace; }
+  .pill[aria-current], .pill[aria-pressed="true"], .seg button[aria-pressed="true"], .pages button[aria-pressed="true"] { border: 2px solid Highlight; }
+  .chips input:checked + span { border: 2px solid Highlight; }
+}
+
+/* ---------- Phones: toggles sit beside the name, links get their own row ---------- */
+@media (max-width: 720px) {
+  .nav { height: auto; padding-block: 16px; }
+  .nav-inner { flex-wrap: wrap; row-gap: 14px; }
+  .nav-right { display: contents; }
+  .toggles { margin-left: auto; }
+  .nav-links { order: 3; flex-wrap: wrap; width: 100%; gap: 8px; }
+}
