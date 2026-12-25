@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NutriNav | Will Draper</title>
-<meta name="description" content="[One line on the project]">
+<meta name="description" content="NutriNav case study: adopting widgetization so students can build their own dashboard.">
 
 <!-- Set theme before paint to avoid a flash -->
 <script>
@@ -21,7 +21,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,900;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 
 <style>
@@ -272,7 +272,6 @@
   }
   .a-grid > .toc  { grid-column: 1; grid-row: 1 / span 3; }
   .a-grid > .a-body { grid-column: 2; grid-row: 1 / span 3; }
-  .a-grid > .a-meta { grid-column: 3; grid-row: 1; }
 
   /* ---------- Side index ---------- */
   .toc { position: relative; }
@@ -310,20 +309,11 @@
   }
 
   /* ---------- Metadata ---------- */
-  .a-meta dl { border-top: 1px solid var(--ui); }
-  .a-meta dl > div {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--ui);
-    font-size: 15px;
-    line-height: 22px;
-  }
+  .meta-wrap { max-width: 1280px; margin: 0 auto 72px; padding-inline: var(--nav-margin); }
+  .a-meta dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; font-size: 16px; line-height: 24px; }
   .a-meta dt { font-weight: 500; }
-  .a-meta dd { color: var(--tx-2); }
-  .a-meta dd { grid-column: 2; }
-  .a-meta dd + dd { margin-top: 8px; }
+  .a-meta dd { display: inline; color: var(--tx-2); }
+  .a-meta dd + dd::before { content: ", "; }
 
   /* ---------- Reading column ---------- */
   .a-body { min-width: 0; }
@@ -415,7 +405,8 @@
     font-size: 12px;
     color: rgba(16,15,15,.55);
   }
-  .banner { aspect-ratio: 1 / 1; }
+  .banner { aspect-ratio: 2 / 1; }
+  .banner-wrap { max-width: 1280px; margin: 0 auto 40px; padding-inline: var(--nav-margin); }
 
   /* ---------- Figures ---------- */
   .fig { margin-top: 48px; }
@@ -627,6 +618,83 @@
   .chart .legend i { display: inline-block; width: 16px; height: 2px; margin-right: 8px; vertical-align: middle; background: var(--accent); }
   .chart .legend i.b { background: var(--tx-3); }
 
+  /* Figure: research */
+  .research { --dot: var(--ui-2); --half: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+  .research .k { font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 18px; color: var(--tx-2); text-transform: uppercase; letter-spacing: .04em; }
+  .research .say { margin-top: 10px; font-weight: 600; font-size: 22px; line-height: 30px; }
+  .research .zoom { margin-top: 22px; }
+  .research .bar { display: flex; gap: 2px; height: 22px; }
+  .research .bar i { min-width: 0; flex-basis: 0 !important; font-style: normal; }
+  .research .bar i:first-child { border-radius: 4px 0 0 4px; }
+  .research .bar i:last-child { border-radius: 0 4px 4px 0; }
+  .research .big { height: 64px; }
+  .research .big i { display: flex; align-items: center; text-indent: 14px; font: 600 26px/1 var(--serif); color: var(--bg); }
+  .research .fan { display: block; width: 100%; height: 44px; }
+  .research .fan path { fill: var(--ui); opacity: .65; }
+  .research .lab { display: flex; gap: 2px; margin-top: 9px; font-size: 15px; line-height: 20px; color: var(--tx-2); }
+  .research .lab span { min-width: 0; flex-basis: 0 !important; }
+  .research .lab.top { margin: 0 0 8px; }
+  .research .lab b { color: var(--tx); font-weight: 600; }
+  .research hr { border: 0; border-top: 1px solid var(--ui); margin: 36px 0 28px; }
+  .research dl { margin-top: 8px; }
+  .research .r { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--ui); }
+  .research .r:last-child { border-bottom: 0; padding-bottom: 0; }
+  .research dt { font-weight: 600; font-size: 16px; line-height: 26px; }
+  .research dd { font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 26px; }
+
+  /* Figure: build your own dashboard. The phone keeps the app's own colours in dark mode. */
+  .build { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding: 28px; align-items: start; }
+  .build fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
+  .build legend { padding: 0 0 6px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tx-2); }
+  .build label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ui-2); font-size: 15px; line-height: 22px; cursor: pointer; }
+  .build input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 38px; height: 22px; margin: 0; border-radius: 999px; background: var(--tx-3); cursor: pointer; transition: background-color .2s; }
+  .build input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .2s; }
+  .build input:checked { background: var(--accent); }
+  .build input:checked::after { transform: translateX(16px); }
+  .phone { position: relative; height: 600px; overflow-y: auto; border-radius: 28px; background: #fffcf0; color: #100f0f; box-shadow: 0 0 0 1px var(--ui-2); font-family: "Source Sans 3", var(--sans); font-weight: 400; scrollbar-width: none; }
+  .phone::-webkit-scrollbar { display: none; }
+  .phone .screen { padding: 28px 14px 20px; }
+  .phone p { margin: 0 !important; font: inherit; }
+  .phone .day { font-weight: 900; font-size: 21px; line-height: 28px; }
+  .phone .none { padding: 48px 0; text-align: center; color: #6f6e69; font-size: 15px; }
+  .phone .w { margin-top: 14px; padding: 16px; border: 1px solid #100f0f; border-radius: 20px; font-size: 13px; line-height: 18px; color: #6f6e69; }
+  .phone .w { background: #fffcf0; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .phone .w.drag { position: relative; z-index: 2; cursor: grabbing; box-shadow: 0 10px 28px rgba(16,15,15,.2); }
+  .phone .w[hidden] { display: none; }
+  .phone .w.new { animation: pop .35s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  .phone h4 { margin: 0 0 12px; font-weight: 900; font-size: 20px; line-height: 26px; color: #100f0f; }
+  .phone b { color: #100f0f; font-weight: 700; }
+  .ring { position: relative; display: block; }
+  .ring svg { display: block; width: 100%; }
+  .ring > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; line-height: 15px; }
+  .ring b { font-size: 14px; }
+  .cal { display: grid; grid-template-columns: 128px 1fr; gap: 20px; align-items: center; }
+  .cal .ring > span { font-size: 13px; line-height: 18px; }
+  .cal .ring b { font-size: 21px; line-height: 24px; }
+  .cal p b { display: block; margin-bottom: 8px; font-size: 16px; line-height: 22px; }
+  .mac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .mac p { padding-top: 8px; font-size: 12px; }
+  .mi + .mi { margin-top: 14px; }
+  .mi p { display: flex; justify-content: space-between; }
+  .mi b { font-size: 14px; }
+  .mi > i { display: block; height: 7px; margin-top: 5px; border-radius: 4px; background: #cecdc3; overflow: hidden; }
+  .mi > i > i { display: block; height: 100%; background: #66800b; }
+  .phone .row { padding: 10px 12px; border-radius: 10px; background: #f2f0e5; }
+  .phone .row + .row { margin-top: 6px; }
+  .phone .row b { display: block; font-size: 15px; line-height: 20px; }
+  .phone .row small { font-size: 12px; font-weight: 400; color: #6f6e69; }
+  .phone .pick { display: grid; grid-template-columns: 12px 1fr 40px 40px; gap: 7px; align-items: center; }
+  .phone .pick em { font-style: normal; font-weight: 700; }
+  .phone .pick .ring b { font-size: 10px; line-height: 12px; }
+  .phone .pick > p { font-size: 12px; line-height: 16px; }
+  .phone .pick > p b { font-size: 14px; line-height: 17px; }
+  .mo { font-weight: 700 !important; color: #100f0f; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; margin-top: 8px; text-align: center; font-size: 11px; line-height: 24px; }
+  .days span { width: 24px; height: 24px; margin-inline: auto; border-radius: 50%; }
+  .days .on { background: #66800b; color: #fffcf0; }
+  .days .now { background: #cecdc3; color: #100f0f; }
+
   /* ---------- Next project ---------- */
   .next {
     margin-top: 128px;
@@ -643,14 +711,7 @@
       grid-template-columns: minmax(0, var(--read));
       justify-content: center;
     }
-    .a-grid > .a-meta { grid-column: 1; grid-row: 1; margin-bottom: 40px; }
     .a-grid > .a-body { grid-column: 1; grid-row: 3; }
-    .a-meta dl { display: flex; flex-wrap: wrap; gap: 0 32px; border-top: 0; }
-    .a-meta dl > div { display: block; border-bottom: 0; padding: 0 0 12px; }
-    .a-meta dd { display: inline; }
-    .a-meta dd + dd::before { content: ", "; }
-    .a-meta dd + dd { margin-top: 0; }
-
     /* Index becomes a bar that sticks to the top and opens on tap */
     .a-grid > .toc {
       grid-column: 1;
@@ -691,9 +752,16 @@
     :root { --nav-margin: 24px; --nav-h: 88px; }
     .nav-links { gap: 20px; }
     .a-head { padding: 40px 24px 56px; }
-    .prose p, .prose li { font-size: 18px; }
+    .meta-wrap { margin-bottom: 48px; }
+    .a-meta dl { justify-content: flex-start; gap: 16px 32px; }
+    .prose > p, .prose li { font-size: 18px; }
     .lede p { font-size: 19px; }
     .fig figcaption { grid-template-columns: 1fr; gap: 4px; }
+    .build { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    .build fieldset { margin-bottom: 16px; }
+    .phone { width: min(100%, 320px); margin-inline: auto; height: 560px; }
+    .research .r { grid-template-columns: 1fr; gap: 2px; }
+    .research .lab { font-size: 13px; line-height: 17px; }
     .stepper .panel { grid-template-columns: 1fr; }
     .stepper .panel .ph { display: none; }
   }
@@ -731,8 +799,27 @@
 <main>
   <header class="a-head">
     <p class="project">NutriNav</p>
-    <h1>[One-liner: what you did and what changed]</h1>
+    <h1>Adopting widgetization so students can build their own dashboard</h1>
   </header>
+
+  <!-- Banner art. Same image as the homepage card, cropped wide here. -->
+  <div class="banner-wrap">
+    <figure class="art banner reveal" style="--slot:#b9c4b6">
+      <img src="../assets/art/nutrinav.jpg" alt="" onerror="this.remove()">
+      <span class="slot-label">assets/art/nutrinav.jpg</span>
+    </figure>
+  </div>
+
+  <div class="meta-wrap">
+    <aside class="a-meta" aria-label="Project details">
+      <dl>
+        <div><dt>Timeline</dt><dd>Sept 2025 to present</dd></div>
+        <div><dt>Role</dt><dd>Product Manager</dd></div>
+        <div><dt>Team</dt><dd>2 designers</dd><dd>4 developers</dd><dd>2 product managers</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd><dd>Linear</dd></div>
+      </dl>
+    </aside>
+  </div>
 
   <div class="a-grid">
 
@@ -747,146 +834,85 @@
       </div>
     </nav>
 
-    <aside class="a-meta" aria-label="Project details">
-      <dl>
-        <div><dt>Timeline</dt><dd>[3 months]</dd></div>
-        <div><dt>Role</dt><dd>[Product Manager]</dd></div>
-        <div><dt>Team</dt><dd>[Who you worked with]</dd></div>
-        <div><dt>Tools</dt><dd>[Figma]</dd><dd>[Linear]</dd></div>
-      </dl>
-    </aside>
-
     <article class="a-body">
 
-      <!-- Banner art. Same square image as the homepage card. -->
-      <figure class="art banner reveal" style="--slot:#b9c4b6">
-        <img src="../assets/art/nutrinav.jpg" alt="" onerror="this.remove()">
-        <span class="slot-label">assets/art/nutrinav.jpg · square</span>
-      </figure>
-
-      <div class="prose lede" style="margin-top:56px">
-        <p><strong>Problem</strong>[One or two lines. Who has the problem and what it costs them.]</p>
-        <p><strong>Solution</strong>[One or two lines. What you shipped or proposed.]</p>
+      <div class="prose lede">
+        <p><strong>Problem</strong>Students at the University of Michigan track the calories and macronutrients they eat at MDining (the university’s dining halls) in different ways, and NutriNav’s first mobile version gave all of them the same dashboard.</p>
+        <p><strong>Solution</strong>The team is widgetizing the dashboard, which allows users to build it around how they like to track and what is important to them.</p>
       </div>
 
-      <!-- 01 Problem -->
-      <section id="problem" data-title="Problem" class="prose">
-        <h2>[The problem, said as a claim]</h2>
-        <p>[Context. Who is the user, what are they trying to do, and where does it break? Keep it to a short paragraph.]</p>
-        <p>[The ask. What were you set out to figure out or build?]</p>
-
-        <!-- Figure: hover labels. Move the dots with --x and --y. -->
-        <figure class="fig reveal">
-          <div class="stage hotspots">
-            <div class="ph">[Screen showing the problem]</div>
-            <button class="spot" type="button" style="--x:22%; --y:30%" aria-expanded="false">1<span class="tip" role="tooltip">[What breaks here]</span></button>
-            <button class="spot" type="button" style="--x:64%; --y:46%" aria-expanded="false">2<span class="tip" role="tooltip">[Second pain point]</span></button>
-            <button class="spot" type="button" style="--x:40%; --y:78%" aria-expanded="false">3<span class="tip" role="tooltip">[Third pain point]</span></button>
-          </div>
-          <figcaption><span class="fig-no">Figure 1</span><span>[Caption. Hover or tap the dots to see where it breaks.]</span></figcaption>
-        </figure>
+      <!-- 01 Context -->
+      <section id="context" data-title="Context" class="prose">
+        <h2>Context</h2>
+        <p>NutriNav is a mobile app that helps University of Michigan students track the calories and macronutrients (protein, carbohydrates and fat) in what they eat at MDining. Students choose a dining hall and a meal, add the foods on their plate, and NutriNav totals everything for the day. Accordingly, students can follow their nutrition goals without looking up each item or doing the math in their heads.</p>
+        <blockquote class="pull">How might NutriNav support students who each track their food differently?</blockquote>
       </section>
 
       <!-- 02 Research -->
       <section id="research" data-title="Research" class="prose">
-        <h2>[What you did to learn, said as a claim]</h2>
-        <p>[Who you talked to, what you looked at, how many.]</p>
-        <p>[The one or two findings that shaped the work.]</p>
-        <blockquote class="pull">“[A line from a user that changed how you saw the problem.]”</blockquote>
+        <h2>Research</h2>
         <figure class="fig reveal">
-          <div class="stage"><div class="ph">[Research artifact: synthesis, notes, journey map]</div></div>
-          <figcaption><span class="fig-no">Figure 2</span><span>[Caption]</span></figcaption>
-        </figure>
-      </section>
-
-      <!-- 03 Iterations: stack as many rounds as the project had -->
-      <section id="iterations" data-title="Iterations" class="prose">
-        <h2>[How the design changed, said as a claim]</h2>
-
-        <span class="round-tag">v1</span>
-        <h3>[What the first version got wrong or right]</h3>
-        <p>[What you put out and why.]</p>
-        <p>[What people said about it.]</p>
-
-        <span class="round-tag">v2</span>
-        <h3>[What changed because of the feedback]</h3>
-        <p>[What you changed and the call you made.]</p>
-
-        <!-- Figure: before / after slider -->
-        <figure class="fig reveal">
-          <div class="stage compare">
-            <div class="ph before">[v1 screen]</div>
-            <div class="ph after">[v2 screen]</div>
-            <span class="tag l">v1</span><span class="tag r">v2</span>
-            <span class="handle" aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare v1 and v2">
+          <div class="research">
+<p class="k">Survey of 33 students</p>
+<p class="say">4 of the 6 who track do it at least partly in their heads</p>
+<div class="zoom" role="img" aria-label="Of 33 students surveyed, 27 did not track macronutrients and 6 did. Of those 6, 3 tracked only in their heads, 1 used both their head and an app, and 2 used only an app.">
+<div class="lab top"><span style="flex:6"><b>6</b> track</span><span style="flex:27"><b>27</b> do not track their macros</span></div>
+<div class="bar"><i style="flex:6;background:var(--tx)"></i><i style="flex:27;background:var(--dot)"></i></div>
+<svg class="fan" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H18.05L100 10H0Z"/></svg>
+<div class="bar big"><i style="flex:3;background:var(--accent)">3</i><i style="flex:1;background:var(--half);color:var(--tx)">1</i><i style="flex:2;background:var(--tx-2)">2</i></div>
+<div class="lab"><span style="flex:3">Only in their heads</span><span style="flex:1">Head and app</span><span style="flex:2">Only in an app</span></div>
+</div>
+<hr><p class="k">What students paid attention to, from 9 interviews</p><dl><div class="r"><dt>Protein</dt><dd>“I prioritize protein because it’s one thing I can [sort of] follow.”</dd></div><div class="r"><dt>Calories</dt><dd>“I really just look at calories and sometimes protein if I’m stricter on that.”</dd></div><div class="r"><dt>Calories and protein</dt><dd>“It’s calories and it’s protein for me.”</dd></div><div class="r"><dt>Greens</dt><dd>“My nutrition goal is to eat at least a little bit of [like] greens every day.”</dd></div></dl>
           </div>
-          <figcaption><span class="fig-no">Figure 3</span><span>[Caption. Drag to compare.]</span></figcaption>
+          <figcaption><span class="fig-no">Figure 1</span><span>Survey and interviews with University of Michigan students, fall 2025.</span></figcaption>
         </figure>
-
-        <span class="round-tag">v3</span>
-        <h3>[What got locked in]</h3>
-        <p>[How the loop ended and what became the PRD.]</p>
+        <p>The interviews gave the team clarity on how students think about tracking, as each student paid attention to something different. One followed protein “because it’s one thing I can [sort of] follow,” while another said, “I really just look at calories.” A third had a goal without a number, which was to eat “a little bit of [like] greens every day.” A single layout could not put the most important information first for all three of these students.</p>
+        <p>Tracking also had to stay quick, as one student had stopped “just cause it’s time consuming.” Consequently, adding every feature to one screen would not have worked either, as students would have to look past information they do not use to find what they need.</p>
+        <p>Using these interviews, the team decided to allow as much customization on the dashboard as possible. Users can then build a dashboard that supports how they want to track and shows what is important to them.</p>
       </section>
 
-      <!-- 04 Final design -->
-      <section id="final-design" data-title="Final design" class="prose">
-        <h2>[The final design, said as a claim]</h2>
-        <p>[One short paragraph on the finished flow. Link the PRD here if you want it public.]</p>
+      <!-- 03 Widgetizing -->
+      <section id="widgetizing" data-title="Widgetizing" class="prose">
+        <h2>Widgetizing the dashboard</h2>
+        <p>The redesign separates the dashboard into widgets that users can turn on or off in settings, which moves the decision about what matters most from the team to the student.</p>
 
-        <!-- Figure: stepper through a flow. Add or remove steps in pairs (button + panel). -->
+        <!-- Figure: dashboard the reader builds. Each switch shows or hides the widget with the same data-w. -->
         <figure class="fig reveal">
-          <div class="stage stepper">
-            <div class="steps" role="tablist" aria-label="Flow steps">
-              <button role="tab" aria-selected="true"><span>01</span>[Step]</button>
-              <button role="tab" aria-selected="false"><span>02</span>[Step]</button>
-              <button role="tab" aria-selected="false"><span>03</span>[Step]</button>
-              <button role="tab" aria-selected="false"><span>04</span>[Step]</button>
+          <div class="stage build">
+            <div class="switches">
+              <fieldset><legend>Original</legend><label><span>Calories</span><input type="checkbox" role="switch" data-w="calories" checked></label><label><span>Macros</span><input type="checkbox" role="switch" data-w="macros" checked></label><label><span>Micronutrients</span><input type="checkbox" role="switch" data-w="micros" checked></label></fieldset>
+              <fieldset><legend>New widgets</legend><label><span>Trends</span><input type="checkbox" role="switch" data-w="trends"></label><label><span>Monthly calendar</span><input type="checkbox" role="switch" data-w="calendar"></label><label><span>Top Picks</span><input type="checkbox" role="switch" data-w="picks"></label><label><span>Favorites</span><input type="checkbox" role="switch" data-w="favorites"></label></fieldset>
             </div>
-            <div class="panels">
-              <div class="panel on" role="tabpanel"><div class="ph">[Screen 1]</div><p>[What the user does here and why it matters.]</p></div>
-              <div class="panel" role="tabpanel"><div class="ph">[Screen 2]</div><p>[What the user does here and why it matters.]</p></div>
-              <div class="panel" role="tabpanel"><div class="ph">[Screen 3]</div><p>[What the user does here and why it matters.]</p></div>
-              <div class="panel" role="tabpanel"><div class="ph">[Screen 4]</div><p>[What the user does here and why it matters.]</p></div>
+            <div class="phone" tabindex="0" role="region" aria-label="Dashboard preview">
+              <div class="screen">
+                <p class="day">Thursday, July 16</p>
+                <div class="w" data-w="calories"><h4>Calories</h4><div class="cal"><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="10" pathLength="100" stroke-dasharray="43 100" transform="rotate(-90 50 50)"/></svg><span><b>1264</b>remaining</span></span><p>Goal<b>2200 kcal</b>Progress<b>936 kcal</b></p></div></div>
+                <div class="w" data-w="macros"><h4>Macros</h4><div class="mac"><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="10" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>69g</b>Protein</span></span><p>138g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#faeec6" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#dfb431" stroke-width="10" pathLength="100" stroke-dasharray="40 100" transform="rotate(-90 50 50)"/></svg><span><b>120g</b>Carbs</span></span><p>303g total</p></div><div><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="45.0" cx="50" cy="50" fill="none" stroke="#ffe1d5" stroke-width="10"/><circle r="45.0" cx="50" cy="50" fill="none" stroke="#d14d41" stroke-width="10" pathLength="100" stroke-dasharray="41 100" transform="rotate(-90 50 50)"/></svg><span><b>20g</b>Fat</span></span><p>49g total</p></div></div></div>
+                <div class="w" data-w="micros"><h4>Micronutrients</h4><div class="mi"><p><b>Iron</b><span>12 / 18 mg</span></p><i><i style="width:67%"></i></i></div><div class="mi"><p><b>Calcium</b><span>650 / 1300 mg</span></p><i><i style="width:50%"></i></i></div><div class="mi"><p><b>Fiber</b><span>18 / 28 g</span></p><i><i style="width:64%"></i></i></div></div>
+                <div class="w" data-w="trends" hidden><h4>Trends</h4><div class="row"><p>Nutrition Score<b>83</b></p></div><div class="row"><p>Macro Balance<b>160 <small>g</small></b></p></div><div class="row"><p>Net Energy<b>-413 <small>kcal</small></b></p></div></div>
+                <div class="w" data-w="calendar" hidden><h4>Monthly calendar</h4><p class="mo">July 2026</p><div class="days"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><span></span><span></span><span></span><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on">12</span><span class="on">13</span><span class="on">14</span><span class="on">15</span><span class="now">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span></div></div>
+                <div class="w" data-w="picks" hidden><h4>Top Picks</h4><div class="row pick"><em>1</em><p><b>Tuscan Chicken</b>North Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="46.875 100" transform="rotate(-90 50 50)"/></svg><span><b>375</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 50 50)"/></svg><span><b>31g</b></span></span></div><div class="row pick"><em>2</em><p><b>Tofu Veggie Bowl</b>Mosher-Jordan</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="35.0 100" transform="rotate(-90 50 50)"/></svg><span><b>280</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="36 100" transform="rotate(-90 50 50)"/></svg><span><b>18g</b></span></span></div><div class="row pick"><em>3</em><p><b>Banh Mi Sandwich</b>South Quad</p><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#ddf1e4" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#3aa99f" stroke-width="13" pathLength="100" stroke-dasharray="65.0 100" transform="rotate(-90 50 50)"/></svg><span><b>520</b></span></span><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle r="43.5" cx="50" cy="50" fill="none" stroke="#e1eceb" stroke-width="13"/><circle r="43.5" cx="50" cy="50" fill="none" stroke="#4385be" stroke-width="13" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 50 50)"/></svg><span><b>25g</b></span></span></div></div>
+                <div class="w" data-w="favorites" hidden><h4>Favorites</h4><div class="row"><p><b>Passion Fruit Cake</b>All dining halls, all day</p></div><div class="row"><p><b>Spaghetti &amp; Meatballs</b>South Quad, dinner</p></div><div class="row"><p><b>Salmon &amp; Gnocchi</b>Not served today</p></div></div>
+                <p class="none" hidden>Turn on a widget to start building.</p>
+              </div>
             </div>
-            <div class="bar"><i></i></div>
           </div>
-          <figcaption><span class="fig-no">Figure 4</span><span>[Caption. Step through the flow.]</span></figcaption>
+          <figcaption><span class="fig-no">Figure 2</span><span>This is what widgetizing looks like. Turn widgets on and off, and hold and drag to rearrange. Shown with sample data.</span></figcaption>
         </figure>
       </section>
 
-      <!-- 05 Results. Drop this section if there is nothing real to say. -->
-      <section id="results" data-title="Results" class="prose">
-        <h2>[What happened, in one plain line]</h2>
-        <p>[What shipped, what the team did next, or what changed in how people worked.]</p>
-
-        <!-- Figure: chart that draws itself on scroll. Swap the points for real data. -->
-        <figure class="fig">
-          <div class="stage chart" data-chart>
-            <svg viewBox="0 0 600 260" role="img" aria-label="[Describe the chart: what went up, by how much, over what time]">
-              <g class="grid">
-                <line x1="40" y1="20" x2="590" y2="20"/><line x1="40" y1="80" x2="590" y2="80"/>
-                <line x1="40" y1="140" x2="590" y2="140"/><line x1="40" y1="200" x2="590" y2="200"/>
-              </g>
-              <g class="axis">
-                <text x="0" y="24">100</text><text x="0" y="84">75</text><text x="0" y="144">50</text><text x="0" y="204">25</text>
-                <text x="40" y="236">[Wk 1]</text><text x="300" y="236" text-anchor="middle">[Wk 6]</text><text x="590" y="236" text-anchor="end">[Wk 12]</text>
-              </g>
-              <polyline class="line b draw" points="40,170 140,166 240,168 340,160 440,162 590,158"/>
-              <polyline class="line a draw" points="40,172 140,160 240,130 340,104 440,70 590,44"/>
-              <circle class="end" cx="590" cy="44" r="5"/>
-              <text class="end-label" x="580" y="30" text-anchor="end">[+X%]</text>
-            </svg>
-            <div class="legend"><span><i></i>[After]</span><span><i class="b"></i>[Before]</span></div>
-          </div>
-          <figcaption><span class="fig-no">Figure 5</span><span>[Caption. Say where the data came from.]</span></figcaption>
-        </figure>
+      <!-- 04 Takeaway -->
+      <section id="takeaway" data-title="Takeaway" class="prose">
+        <h2>Takeaway</h2>
+        <p>The team set out to make macronutrient tracking easier, and the interviews showed that students do not all track the same things. NutriNav’s solution is to make the product as customizable as possible and let users build it around how they prefer to track. The next step is to continue shipping widgets and see how users respond to building their own dashboard.</p>
       </section>
 
+      <!-- Next project: uncomment when the next case study is ready
       <div class="next">
         <span class="fig-no">Next project</span>
         <a href="#">[Next project title]</a>
       </div>
+      -->
 
     </article>
   </div>
@@ -1005,6 +1031,91 @@
     function set() { c.style.setProperty('--pos', input.value + '%'); }
     input.addEventListener('input', set);
     set();
+  });
+
+  /* Build your own dashboard */
+  document.querySelectorAll('.build').forEach(function (b) {
+    var phone = b.querySelector('.phone');
+    var none = b.querySelector('.none');
+    var inputs = Array.prototype.slice.call(b.querySelectorAll('input'));
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function card(i) { return phone.querySelector('.w[data-w="' + i.getAttribute('data-w') + '"]'); }
+    function show() {
+      inputs.forEach(function (i) {
+        var w = card(i);
+        w.classList.toggle('new', w.hidden && i.checked);
+        w.hidden = !i.checked;
+      });
+      none.hidden = inputs.some(function (i) { return i.checked; });
+    }
+    b.addEventListener('change', function (e) {
+      show();
+      if (e.target.checked) phone.scrollTo({ top: card(e.target).offsetTop - 16, behavior: still ? 'auto' : 'smooth' });
+    });
+    inputs.forEach(function (i) { i.checked = i.defaultChecked; });
+    show();
+
+    /* Drag a widget to reorder. A mouse drags right away; touch needs a short hold so the phone can still scroll. */
+    var el = null, live = false, grab = 0, startY = 0, y = 0, id = null, hold = 0;
+    function contentY() { return y - phone.getBoundingClientRect().top + phone.scrollTop; }
+    function near(dir) {
+      var n = el[dir];
+      while (n && (n.hidden || !n.classList.contains('w'))) n = n[dir];
+      return n;
+    }
+    /* Move the neighbour, not the dragged card, so the drag is never interrupted */
+    function swap(n, before) {
+      var from = n.offsetTop;
+      el.parentNode.insertBefore(n, before);
+      if (!still) n.animate([{ transform: 'translateY(' + (from - n.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'ease' });
+    }
+    function begin() {
+      live = true;
+      grab = contentY() - el.offsetTop;
+      el.classList.remove('new');
+      el.classList.add('drag');
+      try { phone.setPointerCapture(id); } catch (err) {}
+      requestAnimationFrame(frame);
+    }
+    function frame() {
+      if (!live) return;
+      var box = phone.getBoundingClientRect(), edge = 56;
+      if (y < box.top + edge) phone.scrollTop -= 7;
+      else if (y > box.bottom - edge) phone.scrollTop += 7;
+      var max = phone.querySelector('.screen').offsetHeight - el.offsetHeight;
+      var top = Math.max(0, Math.min(max, contentY() - grab)), n;
+      while ((n = near('nextElementSibling')) && top + el.offsetHeight > n.offsetTop + n.offsetHeight / 2) swap(n, el);
+      while ((n = near('previousElementSibling')) && top < n.offsetTop + n.offsetHeight / 2) swap(n, el.nextSibling);
+      el.style.transform = 'translateY(' + (top - el.offsetTop) + 'px)';
+      requestAnimationFrame(frame);
+    }
+    function end() {
+      clearTimeout(hold);
+      if (live) {
+        var t = el.style.transform;
+        el.style.transform = '';
+        el.classList.remove('drag');
+        if (!still) el.animate([{ transform: t }, { transform: 'none' }], { duration: 180, easing: 'ease' });
+      }
+      el = null; live = false; id = null;
+    }
+    phone.addEventListener('pointerdown', function (e) {
+      if (el || e.button) return;
+      el = e.target.closest('.w');
+      if (!el) return;
+      id = e.pointerId; startY = y = e.clientY;
+      if (e.pointerType !== 'mouse') hold = setTimeout(begin, 260);
+    });
+    phone.addEventListener('pointermove', function (e) {
+      if (!el || e.pointerId !== id) return;
+      y = e.clientY;
+      if (live || Math.abs(y - startY) < 5) return;
+      if (e.pointerType === 'mouse') begin(); else end();
+    });
+    window.addEventListener('pointerup', function (e) { if (e.pointerId === id) end(); });
+    window.addEventListener('pointercancel', function (e) { if (e.pointerId === id) end(); });
+    phone.addEventListener('touchmove', function (e) { if (live) e.preventDefault(); }, { passive: false });
+    phone.addEventListener('contextmenu', function (e) { if (live) e.preventDefault(); });
   });
 
   /* Stepper */
