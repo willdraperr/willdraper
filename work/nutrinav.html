@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NutriNav | Will Draper</title>
-<meta name="description" content="NutriNav case study: turning one fixed dashboard into one that students build themselves.">
+<meta name="description" content="NutriNav case study: adopting widgetization so students can build their own dashboard.">
 
 <!-- Set theme before paint to avoid a flash -->
 <script>
@@ -415,7 +415,8 @@
     font-size: 12px;
     color: rgba(16,15,15,.55);
   }
-  .banner { aspect-ratio: 1 / 1; }
+  .banner { aspect-ratio: 2 / 1; }
+  .banner-wrap { max-width: 1280px; margin: 0 auto 64px; padding-inline: var(--nav-margin); }
 
   /* ---------- Figures ---------- */
   .fig { margin-top: 48px; }
@@ -651,14 +652,10 @@
   .research dt { font-weight: 600; font-size: 16px; line-height: 26px; }
   .research dd { font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 26px; }
 
-  /* Figure: before / after on a phone screen */
-  .phones { padding: 32px; }
-  .phones .compare { position: relative; width: min(100%, 320px); aspect-ratio: 386 / 841; margin-inline: auto; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--ui-2); }
-  .phones .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .phones .compare .handle::after { top: 64%; }
-
   /* Figure: build your own dashboard. The phone keeps the app's own colours in dark mode. */
   .build { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding: 28px; align-items: start; }
+  .build .sets { display: flex; gap: 8px; margin-bottom: 24px; }
+  .build .pill[aria-pressed="true"] { background: var(--tx); border-color: var(--tx); color: var(--bg); }
   .build fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
   .build legend { padding: 0 0 6px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tx-2); }
   .build label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ui-2); font-size: 15px; line-height: 22px; cursor: pointer; }
@@ -778,7 +775,6 @@
     .build { grid-template-columns: minmax(0, 1fr); padding: 20px; }
     .build fieldset { margin-bottom: 16px; }
     .phone { width: min(100%, 320px); margin-inline: auto; height: 560px; }
-    .phones { padding: 20px; }
     .research .r { grid-template-columns: 1fr; gap: 2px; }
     .research .lab { font-size: 13px; line-height: 17px; }
     .stepper .panel { grid-template-columns: 1fr; }
@@ -818,8 +814,16 @@
 <main>
   <header class="a-head">
     <p class="project">NutriNav</p>
-    <h1>Turning one fixed dashboard into one that students build themselves</h1>
+    <h1>Adopting widgetization so students can build their own dashboard</h1>
   </header>
+
+  <!-- Banner art. Same image as the homepage card, cropped wide here. -->
+  <div class="banner-wrap">
+    <figure class="art banner reveal" style="--slot:#b9c4b6">
+      <img src="../assets/art/nutrinav.jpg" alt="" onerror="this.remove()">
+      <span class="slot-label">assets/art/nutrinav.jpg</span>
+    </figure>
+  </div>
 
   <div class="a-grid">
 
@@ -838,30 +842,21 @@
       <dl>
         <div><dt>Timeline</dt><dd>Sept 2025 to present</dd></div>
         <div><dt>Role</dt><dd>Product Manager</dd></div>
-        <div><dt>Led</dt><dd>Widget concept</dd><dd>Design system</dd></div>
-        <div><dt>Shared</dt><dd>Interviews</dd><dd>Monthly calendar</dd></div>
-        <div><dt>Tools</dt><dd>Figma</dd><dd>Linear</dd></div>
         <div><dt>Status</dt><dd>First version on the App Store, redesign in progress</dd></div>
       </dl>
     </aside>
 
     <article class="a-body">
 
-      <!-- Banner art. Same square image as the homepage card. -->
-      <figure class="art banner reveal" style="--slot:#b9c4b6">
-        <img src="../assets/art/nutrinav.jpg" alt="" onerror="this.remove()">
-        <span class="slot-label">assets/art/nutrinav.jpg · square</span>
-      </figure>
-
-      <div class="prose lede" style="margin-top:56px">
-        <p><strong>Problem</strong>Students at the University of Michigan each track their food in the dining hall differently, but NutriNav’s first mobile version gave all of them the same dashboard.</p>
+      <div class="prose lede">
+        <p><strong>Problem</strong>Students at the University of Michigan each track their food in the dining hall differently, and NutriNav’s first mobile version gave all of them the same dashboard.</p>
         <p><strong>Solution</strong>The team is widgetizing the dashboard, which allows users to build it around how they like to track and what is important to them.</p>
       </div>
 
       <!-- 01 Context -->
       <section id="context" data-title="Context" class="prose">
         <h2>Context</h2>
-        <p>NutriNav helps students track the calories and macronutrients (protein, carbohydrates and fat) in their dining hall meals. It was a website only product when Will Draper joined as product manager with a vision to move to mobile only. During a meal, the device within reach is a phone, and a macronutrient tracker is most useful when a student can open it while eating in the dining hall. Accordingly, the team put its full effort into a clear and concise mobile app, and its first version placed the same information in the same order for every student.</p>
+        <p>NutriNav helps students track the calories and macronutrients (protein, carbohydrates and fat) in their dining hall meals. It was a website only product when I joined as product manager with a vision to move to mobile only. During a meal, the device within reach is a phone, and a macronutrient tracker is most useful when a student can open it while eating in the dining hall. Accordingly, the team put its full effort into the mobile app.</p>
         <blockquote class="pull">How might NutriNav support students who each track their food differently?</blockquote>
       </section>
 
@@ -891,25 +886,18 @@
       <!-- 03 Widgetizing -->
       <section id="widgetizing" data-title="Widgetizing" class="prose">
         <h2>Widgetizing the dashboard</h2>
-        <figure class="fig reveal">
-          <div class="stage phones">
-            <div class="compare">
-              <img class="before" src="../assets/nutrinav/dashboard-before.png" alt="The first mobile dashboard, with calories and macros in a fixed layout">
-              <img class="after" src="../assets/nutrinav/dashboard-after.png" alt="The redesigned dashboard, with calories, macros and micronutrients as separate widgets">
-              <span class="handle" aria-hidden="true"></span>
-              <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the first dashboard and the redesign">
-            </div>
-          </div>
-          <figcaption><span class="fig-no">Figure 2</span><span>The first dashboard on the left and the redesign on the right. Drag to compare.</span></figcaption>
-        </figure>
-        <p>The redesign separates the dashboard into widgets that users can turn on or off, which moves the decision about what matters most from the team to the student. Trends and a monthly calendar are among the next widgets in progress, and they support students who want to look beyond a single day, as one student said it “would be cool to track and see like exactly what my maintenance is over time.”</p>
+        <p>The redesign separates the dashboard into widgets that users can turn on or off in settings, which moves the decision about what matters most from the team to the student.</p>
 
         <!-- Figure: dashboard the reader builds. Each switch shows or hides the widget with the same data-w. -->
         <figure class="fig reveal">
           <div class="stage build">
             <div class="switches">
-              <fieldset><legend>Redesign</legend><label><span>Calories</span><input type="checkbox" role="switch" data-w="calories" checked></label><label><span>Macros</span><input type="checkbox" role="switch" data-w="macros" checked></label><label><span>Micronutrients</span><input type="checkbox" role="switch" data-w="micros" checked></label></fieldset>
-              <fieldset><legend>In progress</legend><label><span>Trends</span><input type="checkbox" role="switch" data-w="trends"></label><label><span>Monthly calendar</span><input type="checkbox" role="switch" data-w="calendar"></label><label><span>Top Picks</span><input type="checkbox" role="switch" data-w="picks"></label><label><span>Favorites</span><input type="checkbox" role="switch" data-w="favorites"></label></fieldset>
+              <div class="sets" role="group" aria-label="Compare dashboards">
+                <button class="pill" type="button" data-set="before" aria-pressed="true">Before</button>
+                <button class="pill" type="button" data-set="after" aria-pressed="false">After</button>
+              </div>
+              <fieldset><legend>Original</legend><label><span>Calories</span><input type="checkbox" role="switch" data-w="calories" checked></label><label><span>Macros</span><input type="checkbox" role="switch" data-w="macros" checked></label><label><span>Micronutrients</span><input type="checkbox" role="switch" data-w="micros" checked></label></fieldset>
+              <fieldset data-new><legend>New, in progress</legend><label><span>Trends</span><input type="checkbox" role="switch" data-w="trends"></label><label><span>Monthly calendar</span><input type="checkbox" role="switch" data-w="calendar"></label><label><span>Top Picks</span><input type="checkbox" role="switch" data-w="picks"></label><label><span>Favorites</span><input type="checkbox" role="switch" data-w="favorites"></label></fieldset>
             </div>
             <div class="phone" tabindex="0" role="region" aria-label="Dashboard preview">
               <div class="screen">
@@ -925,14 +913,14 @@
               </div>
             </div>
           </div>
-          <figcaption><span class="fig-no">Figure 3</span><span>Turn widgets on and off to build a dashboard. Recreated from the Figma designs with sample data.</span></figcaption>
+          <figcaption><span class="fig-no">Figure 2</span><span>Compare before and after, or turn widgets on and off to build a dashboard. Recreated from the Figma designs with sample data.</span></figcaption>
         </figure>
       </section>
 
       <!-- 04 Takeaway -->
       <section id="takeaway" data-title="Takeaway" class="prose">
         <h2>Takeaway</h2>
-        <p>The team set out to make macronutrient tracking easier, and the interviews showed that students do not all track the same things. NutriNav’s solution is to make the product as customizable as possible and let users build it around how they prefer to track. The next step is to ship the widgets and see how users respond to building their own dashboard.</p>
+        <p>The team set out to make macronutrient tracking easier, and the interviews showed that students do not all track the same things. NutriNav’s solution is to make the product as customizable as possible and let users build it around how they prefer to track. The next step is to continue shipping widgets and see how users respond to building their own dashboard.</p>
       </section>
 
       <div class="next">
@@ -1063,13 +1051,38 @@
   document.querySelectorAll('.build').forEach(function (b) {
     var phone = b.querySelector('.phone');
     var none = b.querySelector('.none');
+    var inputs = Array.prototype.slice.call(b.querySelectorAll('input'));
+    var sets = b.querySelectorAll('[data-set]');
+    var isNew = function (i) { return !!i.closest('[data-new]'); };
+    function show() {
+      inputs.forEach(function (i) {
+        var w = phone.querySelector('.w[data-w="' + i.getAttribute('data-w') + '"]');
+        w.classList.toggle('new', w.hidden && i.checked);
+        w.hidden = !i.checked;
+      });
+      none.hidden = inputs.some(function (i) { return i.checked; });
+      var after = inputs.every(function (i) { return i.checked; });
+      var before = inputs.every(function (i) { return i.checked !== isNew(i); });
+      sets.forEach(function (s) { s.setAttribute('aria-pressed', (s.getAttribute('data-set') === 'after' ? after : before) ? 'true' : 'false'); });
+    }
+    function scroll(top) {
+      phone.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
     b.addEventListener('change', function (e) {
-      var w = phone.querySelector('.w[data-w="' + e.target.getAttribute('data-w') + '"]');
-      w.hidden = !e.target.checked;
-      none.hidden = !!b.querySelector('input:checked');
-      w.classList.toggle('new', e.target.checked);
-      if (e.target.checked) phone.scrollTo({ top: w.offsetTop - phone.offsetTop - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      show();
+      if (e.target.checked) scroll(phone.querySelector('.w[data-w="' + e.target.getAttribute('data-w') + '"]').offsetTop - phone.offsetTop - 16);
     });
+    sets.forEach(function (s) {
+      s.addEventListener('click', function () {
+        var after = s.getAttribute('data-set') === 'after';
+        inputs.forEach(function (i) { i.checked = after || !isNew(i); });
+        show();
+        /* After: glide past the originals to the first new widget, so the change is visible */
+        scroll(after ? phone.querySelector('.w[data-w="' + b.querySelector('[data-new] input').getAttribute('data-w') + '"]').offsetTop - phone.offsetTop - 60 : 0);
+      });
+    });
+    inputs.forEach(function (i) { i.checked = i.defaultChecked; });
+    show();
   });
 
   /* Stepper */
