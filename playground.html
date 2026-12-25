@@ -286,34 +286,6 @@
     object-fit: contain;
     filter: drop-shadow(0 14px 18px rgba(16,15,15,.18));
   }
-  /* Placeholder shape until the cutout PNG exists */
-  .thing::before {
-    content: "";
-    position: absolute;
-    inset: 8%;
-    background: var(--c) var(--noise);
-    background-blend-mode: multiply;
-    box-shadow: 0 14px 24px rgba(16,15,15,.15);
-  }
-  .thing:has(img)::before, .thing:has(img) .ph-label { display: none; }
-  .circle .thing::before { border-radius: 50%; }
-  .rounded .thing::before { border-radius: 28%; }
-  .rect .thing::before { inset: 4% 16%; border-radius: 6px; }
-  .capsule .thing::before { inset: 22% 0; border-radius: 999px; }
-  .pennant .thing::before { inset: 18% 4% 18% 4%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .ph-label {
-    position: relative;
-    max-width: 80%;
-    font-size: 13px;
-    line-height: 17px;
-    font-weight: 500;
-    text-align: center;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--tx);
-  }
-
   .stage:has(.obj:hover) .obj:not(:hover) .thing,
   .stage:has(.obj.open) .obj:not(.open) .thing { opacity: .45; }
   .obj:hover .thing, .obj:focus-visible .thing, .obj.open .thing { transform: scale(1.08); }
@@ -345,13 +317,6 @@
     font-size: 19px;
     line-height: 1.45;
   }
-  .q-by {
-    display: block;
-    margin-top: 12px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--tx-2);
-  }
 
 
   /* Phones: objects in a loose two-column field, quote pinned to the bottom */
@@ -369,7 +334,7 @@
       padding: 32px var(--nav-margin) 160px;
       overflow: visible;
     }
-    .obj { position: relative; left: auto; top: auto; width: 100%; max-width: 160px; margin: 0 auto; }
+    .obj { position: relative; left: auto; top: auto; width: 100%; max-width: 135px; margin: 0 auto; }
     .obj:nth-child(even) { margin-top: 40px; }
     .quote, .obj.below .quote {
       position: fixed;
@@ -427,70 +392,62 @@
 <main id="main" tabindex="-1">
   <h1 class="sr-only">Playground: things that say something about me</h1>
 
-  <!-- Each object: put a cutout PNG (transparent background, about 800x800) at
-       assets/playground/<name>.png. Move it with --x and --y, size it with --s.
-       The quote box shows on hover, keyboard focus, or tap.
-       ph-label is also the name screen readers use, so keep it (without brackets)
-       after the PNG is in. The PNG keeps alt="" so the name is not read twice. -->
+  <!-- Each object is a cutout of one of my watercolors, with a transparent background.
+       Move it with --x and --y, size it with --s. The sr-only span is the name screen
+       readers use, so the image keeps alt="". -->
   <div class="stage" id="stage">
-    <button class="obj circle" type="button" style="--x:18%; --y:28%; --s:150px; --c:#d14d41" aria-labelledby="n-ball" aria-describedby="q-ball">
+    <button class="obj" type="button" style="--x:18%; --y:15%; --s:140px" aria-labelledby="n-journal" aria-describedby="q-journal">
       <span class="thing">
-        <img src="assets/playground/ball.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-ball">[A ball from your sport]</span>
+        <img src="assets/playground/journal.webp" alt="">
+        <span class="sr-only" id="n-journal">Red journal</span>
       </span>
-      <span class="quote" id="q-ball" role="tooltip">
-        <span class="q-text">“[How playing this sport shaped the way you work on a team.]”</span>
-        <span class="q-by">[Sport] · [Years played]</span>
+      <span class="quote" id="q-journal" role="tooltip">
+        <span class="q-text">I’ve been journaling since 7th grade.</span>
       </span>
     </button>
-    <button class="obj pennant" type="button" style="--x:44%; --y:18%; --s:170px; --c:#205ea6" aria-labelledby="n-pennant" aria-describedby="q-pennant">
+    <button class="obj" type="button" style="--x:47%; --y:13%; --s:135px" aria-labelledby="n-backpack" aria-describedby="q-backpack">
       <span class="thing">
-        <img src="assets/playground/pennant.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-pennant">[Michigan pennant]</span>
+        <img src="assets/playground/backpack.webp" alt="">
+        <span class="sr-only" id="n-backpack">Backpack</span>
       </span>
-      <span class="quote" id="q-pennant" role="tooltip">
-        <span class="q-text">“[Why you chose Michigan, or what it taught you.]”</span>
-        <span class="q-by">University of Michigan</span>
+      <span class="quote" id="q-backpack" role="tooltip">
+        <span class="q-text">I’ve had my backpack since sophomore year of high school, and admire well-made products.</span>
       </span>
     </button>
-    <button class="obj rounded" type="button" style="--x:74%; --y:26%; --s:130px; --c:#66800b" aria-labelledby="n-app" aria-describedby="q-app">
+    <button class="obj" type="button" style="--x:77%; --y:16%; --s:165px" aria-labelledby="n-typewriter" aria-describedby="q-typewriter">
       <span class="thing">
-        <img src="assets/playground/app.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-app">[NutriNav app icon]</span>
+        <img src="assets/playground/typewriter.webp" alt="">
+        <span class="sr-only" id="n-typewriter">Typewriter</span>
       </span>
-      <span class="quote" id="q-app" role="tooltip">
-        <span class="q-text">“[The moment you realised NutriNav needed to exist.]”</span>
-        <span class="q-by">NutriNav</span>
+      <span class="quote" id="q-typewriter" role="tooltip">
+        <span class="q-text">I love how analog things feel. The best apps even have a satisfying tactility.</span>
       </span>
     </button>
-    <button class="obj rect" type="button" style="--x:26%; --y:66%; --s:160px; --c:#ad8301" aria-labelledby="n-notebook" aria-describedby="q-notebook">
+    <button class="obj" type="button" style="--x:25%; --y:57%; --s:170px" aria-labelledby="n-ticket" aria-describedby="q-ticket">
       <span class="thing">
-        <img src="assets/playground/notebook.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-notebook">[Your sketchbook]</span>
+        <img src="assets/playground/ticket.webp" alt="">
+        <span class="sr-only" id="n-ticket">1969 Michigan vs. Ohio State ticket stub</span>
       </span>
-      <span class="quote" id="q-notebook" role="tooltip">
-        <span class="q-text">“[How you think on paper before you open Figma.]”</span>
-        <span class="q-by">[What you keep in it]</span>
+      <span class="quote" id="q-ticket" role="tooltip">
+        <span class="q-text">I grew up watching college football, and I still enjoy it.</span>
       </span>
     </button>
-    <button class="obj capsule" type="button" style="--x:56%; --y:62%; --s:170px; --c:#bc5215" aria-labelledby="n-shoe" aria-describedby="q-shoe">
+    <button class="obj" type="button" style="--x:54%; --y:59%; --s:150px" aria-labelledby="n-camera" aria-describedby="q-camera">
       <span class="thing">
-        <img src="assets/playground/shoe.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-shoe">[Running shoe]</span>
+        <img src="assets/playground/camera.webp" alt="">
+        <span class="sr-only" id="n-camera">Camera</span>
       </span>
-      <span class="quote" id="q-shoe" role="tooltip">
-        <span class="q-text">“[What a routine like running says about how you build products.]”</span>
-        <span class="q-by">[Your routine]</span>
+      <span class="quote" id="q-camera" role="tooltip">
+        <span class="q-text">I enjoy saving moments on digital cameras.</span>
       </span>
     </button>
-    <button class="obj circle" type="button" style="--x:84%; --y:68%; --s:130px; --c:#a02f6f" aria-labelledby="n-headphones" aria-describedby="q-headphones">
+    <button class="obj" type="button" style="--x:82%; --y:56%; --s:155px" aria-labelledby="n-knife" aria-describedby="q-knife">
       <span class="thing">
-        <img src="assets/playground/headphones.png" alt="" onerror="this.remove()">
-        <span class="ph-label" id="n-headphones">[Headphones]</span>
+        <img src="assets/playground/knife.webp" alt="">
+        <span class="sr-only" id="n-knife">Chef’s knife</span>
       </span>
-      <span class="quote" id="q-headphones" role="tooltip">
-        <span class="q-text">“[What you listen to while you work, and why.]”</span>
-        <span class="q-by">[Artist or podcast]</span>
+      <span class="quote" id="q-knife" role="tooltip">
+        <span class="q-text">My dad taught me to cook, and I love being creative in the kitchen.</span>
       </span>
     </button>
     <p class="hint">Hover over anything.</p>
