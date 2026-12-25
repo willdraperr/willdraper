@@ -432,9 +432,10 @@
     </p>
   </section>
 
-  <!-- Work: one grid of square cards. Cards other than NutriNav and Digital Displays point at work/template.html until their own page exists:
-       copy work/template.html to work/<project>.html and change the card's href.
-        data-kind matches a filter pill.
+  <!-- Work: one grid of square cards, real projects only.
+       To add one: copy work/nutrinav.html to work/<project>.html, then add a card here.
+       data-kind matches a filter pill. There is no Design project yet, so add that pill back
+       (data-filter="design") with the first one.
        Card art is the same square image as the case study banner: assets/art/<project>.jpg -->
   <section aria-labelledby="work">
     <div class="bar">
@@ -443,7 +444,6 @@
         <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="pill" type="button" data-filter="professional" aria-pressed="false">Professional</button>
         <button class="pill" type="button" data-filter="university" aria-pressed="false">University</button>
-        <button class="pill" type="button" data-filter="design" aria-pressed="false">Design</button>
       </div>
     </div>
     <div class="grid">
@@ -462,62 +462,6 @@
         </div>
         <div class="tags"><span class="tag">Professional</span><span>Teamworks · Product Manager Intern</span></div>
         <h3>Enabling strength coaches to cast workouts to weight room TVs</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="professional">
-        <div class="art" style="--slot:#c6d3d6; --split:30%">
-          <img src="assets/art/professional-2.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/professional-2.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">Professional</span><span>[Company] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="university">
-        <div class="art" style="--slot:#d8b8a4; --split:72%">
-          <img src="assets/art/university-1.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-1.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="university">
-        <div class="art" style="--slot:#c3c7a6; --split:45%">
-          <img src="assets/art/university-2.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-2.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="university">
-        <div class="art" style="--slot:#cfc6b4; --split:60%">
-          <img src="assets/art/university-3.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-3.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="university">
-        <div class="art" style="--slot:#a9b8c9; --split:35%">
-          <img src="assets/art/university-4.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/university-4.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">University</span><span>[Course or club] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="design">
-        <div class="art" style="--slot:#e0cf9a; --split:70%">
-          <img src="assets/art/design-1.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/design-1.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">Design</span><span>[Project] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
-      </a>
-      <a class="card reveal" href="work/template.html" data-kind="design">
-        <div class="art" style="--slot:#b7c2a8; --split:50%">
-          <img src="assets/art/design-2.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="slot-label">assets/art/design-2.jpg · square</span>
-        </div>
-        <div class="tags"><span class="tag">Design</span><span>[Project] · [Role]</span></div>
-        <h3>[Outcome-style project title]</h3>
       </a>
     </div>
   </section>
