@@ -235,11 +235,12 @@
   .essays h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
   .essays > p { margin-top: 16px; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--tx-2); }
   .essays ul { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--ui); }
-  .essays li a { display: block; padding: 28px 0; border-bottom: 1px solid var(--ui); }
-  .essays h2 { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; font-weight: 600; }
+  .essays li a { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--ui); }
+  .essays h2 { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; font-weight: 600; text-wrap: balance; }
   .essays li a:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 2px; }
-  .essays .date { display: block; margin-top: 12px; font-family: var(--mono); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--tx-2); }
+  .essays .date { font-family: var(--mono); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--tx-2); }
   .essays li p { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.5; color: var(--tx-2); }
+  @media (max-width: 480px) { .essays li a { grid-template-columns: 5rem minmax(0, 1fr); } .essays h2 { font-size: 21px; line-height: 28px; } }
 
   /* ---------- Footer: email + accent dots ---------- */
   .foot {
@@ -498,9 +499,11 @@
   <p>Essays on how I think about products.</p>
   <ul>
     <li><a href="essays/what-users-value.html">
-      <h2>Good products understand what their users value</h2>
-      <p>What Linear, Duolingo and Claude have in common, and what Canvas is missing.</p>
       <time class="date" datetime="2026-12">2026-12</time>
+      <div>
+        <h2>Good products understand what their users value</h2>
+        <p>What Linear, Duolingo and Claude have in common, and what Canvas is missing.</p>
+      </div>
     </a></li>
   </ul>
 </main>
