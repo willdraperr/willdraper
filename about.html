@@ -15,8 +15,7 @@
     if (t) document.documentElement.setAttribute('data-theme', t);
     var m = null;
     try { m = localStorage.getItem('motion'); } catch (e) {}
-    if (m !== 'reduce' && m !== 'full') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full';
-    document.documentElement.setAttribute('data-motion', m);
+    document.documentElement.setAttribute('data-motion', m === 'full' ? 'full' : 'reduce'); // reduced until someone turns motion on
   })();
 </script>
 
@@ -217,10 +216,10 @@
         <a href="playground.html">Playground</a>
       </nav>
       <div class="toggles">
-        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Reduce motion (R)" aria-keyshortcuts="R">
+        <button class="toggle" id="motion" type="button" role="switch" aria-checked="false" aria-label="Motion (R)" aria-keyshortcuts="R">
           <span class="motion-knob" aria-hidden="true">R</span>
           <svg class="motion-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="11" cy="8" r="3.4"/><path class="waves" d="M1.2 5q1.2-1 2.4 0t2.4 0M.6 8q1.2-1 2.4 0t2.4 0M1.2 11q1.2-1 2.4 0t2.4 0"/></svg>
-          <span class="toggle-label" aria-hidden="true">Reduce motion</span>
+          <span class="toggle-label" aria-hidden="true">Motion</span>
         </button>
         <button class="mode toggle" id="mode" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Dark mode (M)">
           <span class="mode-knob" aria-hidden="true">M</span>

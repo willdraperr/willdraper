@@ -55,7 +55,7 @@ main:focus { outline: none; }
   text-align: center;
   transition: transform .2s ease;
 }
-:root[data-theme="dark"] .mode-knob, :root[data-motion="reduce"] .motion-knob { transform: translateX(26px); }
+:root[data-theme="dark"] .mode-knob, :root[data-motion="full"] .motion-knob { transform: translateX(26px); }
 :root[data-shortcuts="off"] :is(.mode-knob, .motion-knob) { font-size: 0; }
 .mode-icon { top: 5px; }
 .mode-icon.moon { right: 6px; }
@@ -72,7 +72,7 @@ main:focus { outline: none; }
   stroke-width: 1.4;
   stroke-linecap: round;
 }
-:root[data-motion="reduce"] .motion-icon { right: auto; left: 6px; }
+:root[data-motion="full"] .motion-icon { right: auto; left: 6px; }
 :root[data-motion="reduce"] .motion-icon circle { cx: 8px; r: 4.6px; }
 :root[data-motion="reduce"] .motion-icon .waves { display: none; }
 
@@ -98,7 +98,7 @@ main:focus { outline: none; }
 .toggle:hover .toggle-label, .toggle:focus-visible .toggle-label { visibility: visible; opacity: 1; }
 .toggle.shut .toggle-label { visibility: hidden; }
 
-/* Toast: motion only, because turning it off changes nothing you can see right away */
+/* Toast: motion only, because changing it shows nothing on the page right away */
 .toast {
   position: fixed;
   right: 24px;
@@ -184,7 +184,7 @@ main:focus { outline: none; }
 @media (max-width: 1180px) { html { scroll-padding-top: 80px; } }
 
 /* ---------- Reduced motion. data-motion is set in each page's <head>:
-              the saved choice, or the device setting if there is none ---------- */
+              the saved choice, or reduced if there is none ---------- */
 :root[data-motion="reduce"] *,
 :root[data-motion="reduce"] *::before,
 :root[data-motion="reduce"] *::after { transition: none !important; animation: none !important; }
